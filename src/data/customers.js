@@ -1,0 +1,18 @@
+export const customers = {
+  'pharmacy-ops': ['UW Medicine', 'Prisma', 'Texas Children\'s'],
+  'surgical-case-picking': ['Mercy', 'Vanderbilt', 'Distribution Cooperative Inc.'],
+  'automation-medsurg': ['Prisma Health', 'Wellstar', 'Banner Health'],
+  'staging-shipping': ['Corewell', 'Gundersen', 'McLeod'],
+  'homecare': ['UNC Health', 'St. Luke\'s', 'Intermountain'],
+  'ancillary-services': ['Orlando Health', 'Parkview', 'UHealth'],
+  'central-store': ['CHUM', 'Parkview Health'],
+  'nursing-units': ['CHUM', 'Parkview Health'],
+  'operating-rooms': ['UNC Health', 'Sanford Health'],
+  'cath-lab-ir': ['UNC Health', 'Sanford Health'],
+  'hospital-pharmacy': ['UW Medicine', 'St. Luke\'s', 'Texas Children\'s', 'Parkview', 'UNC'],
+  'receiving': ['CHUM', 'Parkview Health'],
+  'delivery-tracking': ['Intermountain', 'Parkview', 'Franciscan', 'Mercy'],
+  'courier-dispatch': ['Intermountain', 'Parkview', 'Franciscan', 'Mercy'],
+  'home-delivery': ['UNC Health', 'St. Luke\'s', 'Intermountain'],
+  'csc': ['Mercy', 'Corewell', 'Intermountain', 'Parkview', 'AdventHealth', 'Sanford', 'Orlando Health'],
+};
