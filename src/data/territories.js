@@ -1,30 +1,42 @@
 export const territories = [
   {
+    id: 'manufacturers',
+    name: 'Manufacturers',
+    shortName: 'MFG',
+    description: 'Medical device and pharmaceutical manufacturers. Source of all supplies.',
+    icon: 'Factory',
+    position: { x: 12, y: 45 },
+    roiBadge: null,
+    isSource: true,
+  },
+  {
+    id: 'distributors',
+    name: 'Distributors / GPO',
+    shortName: 'Dist',
+    description: 'Cardinal, McKesson, Medline. Traditional distribution and GPO contracts.',
+    icon: 'Building2',
+    position: { x: 37, y: 45 },
+    roiBadge: null,
+  },
+  {
     id: 'csc',
     name: 'CSC / Self-Distribution',
     shortName: 'CSC',
-    description: 'Consolidated service center: med/surg, pharmacy ops, surgical case picking, automation, homecare, ancillary services.',
+    description: 'Consolidated service center: med/surg, pharmacy ops, surgical case picking, automation.',
     icon: 'Warehouse',
-    position: { x: 15, y: 35 },
+    position: { x: 62, y: 45 },
     roiBadge: '6-12% savings',
   },
   {
     id: 'in-hospital',
-    name: 'In-Hospital Supply Chain',
+    name: 'Hospital',
     shortName: 'Hospital',
-    description: 'Hospital POU: central store, nursing units, cath lab/IR, operating rooms, pharmacy, receiving.',
-    icon: 'Building2',
-    position: { x: 65, y: 35 },
+    description: 'Point of care: nursing floors, OR, cath lab, pharmacy, central store.',
+    icon: 'Hospital',
+    position: { x: 87, y: 45 },
     roiBadge: '8-10% periop value',
-  },
-  {
-    id: 'delivery',
-    name: 'Delivery & Transportation',
-    shortName: 'Delivery',
-    description: 'Delivery tracking, courier dispatch, home delivery. Connects CSC to hospitals, clinics, patient homes.',
-    icon: 'Truck',
-    position: { x: 40, y: 70 },
-    roiBadge: '3-7% fleet savings',
+    isDestination: true,
+    expandable: true,
   },
 ];
 
@@ -35,7 +47,9 @@ export const crossCuttingLayers = [
 ];
 
 export const inventoryFlows = [
+  { id: 'mfg-to-dist', from: 'manufacturers', to: 'distributors', label: 'MFG → Distributor' },
+  { id: 'mfg-to-csc', from: 'manufacturers', to: 'csc', label: 'MFG → CSC (Direct)' },
+  { id: 'dist-to-csc', from: 'distributors', to: 'csc', label: 'Dist → CSC' },
+  { id: 'dist-to-hospital', from: 'distributors', to: 'in-hospital', label: 'Dist → Hospital (Direct)' },
   { id: 'csc-to-hospital', from: 'csc', to: 'in-hospital', label: 'CSC → Hospital' },
-  { id: 'csc-to-delivery', from: 'csc', to: 'delivery', label: 'CSC → Clinics/Home' },
-  { id: 'hospital-to-delivery', from: 'in-hospital', to: 'delivery', label: 'Hospital → Home' },
 ];

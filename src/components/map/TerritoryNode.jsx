@@ -11,21 +11,49 @@ export default function TerritoryNode({ territory }) {
       className="absolute transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group"
       style={{ left: `${territory.position.x}%`, top: `${territory.position.y}%` }}
     >
-      <div className="bg-white rounded-2xl shadow-lg border-2 border-slate-200 p-6 w-56 transition-all duration-200 hover:shadow-xl hover:border-[#d32f2f] hover:scale-105">
-        <div className="flex items-center gap-3 mb-3">
-          {Icon && (
-            <div className="w-12 h-12 rounded-xl bg-[#E8F4F8] flex items-center justify-center">
-              <Icon size={24} className="text-[#4a4a4a]" />
+      {/* Icon-first design with larger icons */}
+      <div className="flex flex-col items-center">
+        {/* Main icon circle */}
+        <div className="relative">
+          <div className="w-24 h-24 rounded-full bg-white shadow-lg border-3 border-slate-200 flex items-center justify-center transition-all duration-200 group-hover:shadow-xl group-hover:border-[#d32f2f] group-hover:scale-110">
+            {Icon && <Icon size={48} className="text-[#4a4a4a] group-hover:text-[#d32f2f] transition-colors" />}
+          </div>
+
+          {/* Expand indicator for Hospital */}
+          {territory.expandable && (
+            <div className="absolute -bottom-1 -right-1 w-7 h-7 bg-[#d32f2f] rounded-full flex items-center justify-center shadow-md">
+              <Icons.ChevronDown size={18} className="text-white" />
             </div>
           )}
-          <h3 className="font-bold text-lg text-[#4a4a4a]">{territory.shortName}</h3>
+
+          {/* Source indicator */}
+          {territory.isSource && (
+            <div className="absolute -top-1 -left-1 w-6 h-6 bg-slate-600 rounded-full flex items-center justify-center">
+              <Icons.CircleDot size={14} className="text-white" />
+            </div>
+          )}
         </div>
-        <p className="text-sm text-slate-600 line-clamp-2 mb-3">{territory.description}</p>
-        {territory.roiBadge && (
-          <div className="inline-block px-3 py-1 bg-[#2D9C4A]/10 text-[#2D9C4A] rounded-full text-sm font-medium">
-            {territory.roiBadge}
-          </div>
-        )}
+
+        {/* Label below icon */}
+        <div className="mt-3 text-center">
+          <h3 className="font-bold text-base text-[#4a4a4a] group-hover:text-[#d32f2f] transition-colors">
+            {territory.shortName}
+          </h3>
+
+          {/* ROI badge */}
+          {territory.roiBadge && (
+            <div className="mt-1 inline-block px-2 py-0.5 bg-[#2D9C4A]/10 text-[#2D9C4A] rounded-full text-xs font-medium">
+              {territory.roiBadge}
+            </div>
+          )}
+        </div>
+
+        {/* Tooltip on hover */}
+        <div className="absolute top-full mt-16 left-1/2 -translate-x-1/2 w-48 bg-slate-800 text-white text-xs p-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-xl">
+          <p className="font-medium mb-1">{territory.name}</p>
+          <p className="text-slate-300 text-[11px] leading-relaxed">{territory.description}</p>
+          <div className="absolute -top-2 left-1/2 -translate-x-1/2 border-8 border-transparent border-b-slate-800"></div>
+        </div>
       </div>
     </div>
   );
