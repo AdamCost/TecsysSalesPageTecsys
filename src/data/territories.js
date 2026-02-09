@@ -5,7 +5,7 @@ export const territories = [
     shortName: 'MFG',
     description: 'Medical device and pharmaceutical manufacturers. Source of all supplies.',
     icon: 'Factory',
-    position: { x: 12, y: 45 },
+    position: { x: 15, y: 25 },
     roiBadge: null,
     isSource: true,
   },
@@ -15,7 +15,7 @@ export const territories = [
     shortName: 'Dist',
     description: 'Cardinal, McKesson, Medline. Traditional distribution and GPO contracts.',
     icon: 'Building2',
-    position: { x: 37, y: 45 },
+    position: { x: 15, y: 55 },
     roiBadge: null,
   },
   {
@@ -24,7 +24,7 @@ export const territories = [
     shortName: 'CSC',
     description: 'Consolidated service center: med/surg, pharmacy ops, surgical case picking, automation.',
     icon: 'Warehouse',
-    position: { x: 62, y: 45 },
+    position: { x: 50, y: 40 },
     roiBadge: '6-12% savings',
   },
   {
@@ -33,7 +33,7 @@ export const territories = [
     shortName: 'Hospital',
     description: 'Point of care: nursing floors, OR, cath lab, pharmacy, central store.',
     icon: 'Hospital',
-    position: { x: 87, y: 45 },
+    position: { x: 85, y: 40 },
     roiBadge: '8-10% periop value',
     isDestination: true,
     expandable: true,
@@ -47,9 +47,9 @@ export const crossCuttingLayers = [
 ];
 
 export const inventoryFlows = [
-  { id: 'mfg-to-dist', from: 'manufacturers', to: 'distributors', label: 'MFG → Distributor' },
-  { id: 'mfg-to-csc', from: 'manufacturers', to: 'csc', label: 'MFG → CSC (Direct)' },
-  { id: 'dist-to-csc', from: 'distributors', to: 'csc', label: 'Dist → CSC' },
-  { id: 'dist-to-hospital', from: 'distributors', to: 'in-hospital', label: 'Dist → Hospital (Direct)' },
-  { id: 'csc-to-hospital', from: 'csc', to: 'in-hospital', label: 'CSC → Hospital' },
+  { id: 'mfg-to-csc', from: 'manufacturers', to: 'csc', label: 'MFG → CSC', isPrimary: false },
+  { id: 'mfg-to-hospital', from: 'manufacturers', to: 'in-hospital', label: 'MFG → Hospital (Direct)', isBypass: true },
+  { id: 'dist-to-csc', from: 'distributors', to: 'csc', label: 'Dist → CSC', isPrimary: false },
+  { id: 'dist-to-hospital', from: 'distributors', to: 'in-hospital', label: 'Dist → Hospital (Direct)', isBypass: true },
+  { id: 'csc-to-hospital', from: 'csc', to: 'in-hospital', label: 'CSC → Hospital', isPrimary: true },
 ];

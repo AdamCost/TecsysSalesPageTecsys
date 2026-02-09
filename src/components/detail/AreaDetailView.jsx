@@ -7,6 +7,8 @@ import ValuePropList from './ValuePropList';
 import TechBar from './TechBar';
 import CustomerLogos from './CustomerLogos';
 import CompetitivePanel from './CompetitivePanel';
+import HardwareValueBar from './HardwareValueBar';
+import ORWorkflowDiagram from './ORWorkflowDiagram';
 
 export default function AreaDetailView() {
   const { territoryId, subAreaId } = useParams();
@@ -30,8 +32,14 @@ export default function AreaDetailView() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-6">
+          {/* OR Workflow Diagram - first for operating-rooms */}
+          {subAreaId === 'operating-rooms' && <ORWorkflowDiagram />}
+
           <h2 className="text-xl font-semibold text-[#4a4a4a]">Value Propositions</h2>
           <ValuePropList valueProps={valueProps} />
+
+          {/* Hardware Value Bar - shows for all areas with technologies */}
+          <HardwareValueBar areaId={subAreaId} />
         </div>
 
         <div className="space-y-6">

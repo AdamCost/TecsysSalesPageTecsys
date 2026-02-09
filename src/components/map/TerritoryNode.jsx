@@ -1,5 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import * as Icons from 'lucide-react';
+import CSCCapabilityIcons from './CSCCapabilityIcons';
+import HospitalCapabilityIcons from './HospitalCapabilityIcons';
 
 export default function TerritoryNode({ territory }) {
   const navigate = useNavigate();
@@ -48,8 +50,12 @@ export default function TerritoryNode({ territory }) {
           )}
         </div>
 
+        {/* Capability Icons */}
+        {territory.id === 'csc' && <CSCCapabilityIcons />}
+        {territory.id === 'in-hospital' && <HospitalCapabilityIcons />}
+
         {/* Tooltip on hover */}
-        <div className="absolute top-full mt-16 left-1/2 -translate-x-1/2 w-48 bg-slate-800 text-white text-xs p-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-xl">
+        <div className="absolute top-full mt-20 left-1/2 -translate-x-1/2 w-48 bg-slate-800 text-white text-xs p-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-xl">
           <p className="font-medium mb-1">{territory.name}</p>
           <p className="text-slate-300 text-[11px] leading-relaxed">{territory.description}</p>
           <div className="absolute -top-2 left-1/2 -translate-x-1/2 border-8 border-transparent border-b-slate-800"></div>

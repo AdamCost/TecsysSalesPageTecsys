@@ -3,6 +3,7 @@ import { territories } from '../../data/territories';
 import { subAreas } from '../../data/subAreas';
 import SubAreaCard from './SubAreaCard';
 import Breadcrumb from '../layout/Breadcrumb';
+import HospitalFlowDiagram from './HospitalFlowDiagram';
 import * as Icons from 'lucide-react';
 
 export default function TerritoryView() {
@@ -32,6 +33,9 @@ export default function TerritoryView() {
           <p className="text-slate-600">{territory.description}</p>
         </div>
       </div>
+
+      {/* Hospital Flow Diagram - shows internal supply flow */}
+      {isHospital && <HospitalFlowDiagram />}
 
       {/* Icon-first grid for Hospital, standard cards for others */}
       {isHospital ? (
