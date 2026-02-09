@@ -24,13 +24,13 @@ export default function AreaDetailView() {
       ]} />
 
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-[#003B5C] mb-2">{subArea.name}</h1>
+        <h1 className="text-3xl font-bold text-[#4a4a4a] mb-2">{subArea.name}</h1>
         <p className="text-slate-600 text-lg">{subArea.description}</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-6">
-          <h2 className="text-xl font-semibold text-[#003B5C]">Value Propositions</h2>
+          <h2 className="text-xl font-semibold text-[#4a4a4a]">Value Propositions</h2>
           <ValuePropList valueProps={valueProps} />
         </div>
 

@@ -6,7 +6,7 @@ export default function CompetitivePanel({ areaId }) {
   if (relevantDiffs.length === 0) return null;
 
   return (
-    <div className="bg-gradient-to-br from-[#003B5C] to-[#0077B6] rounded-xl p-4 text-white">
+    <div className="bg-gradient-to-br from-[#4a4a4a] to-[#d32f2f] rounded-xl p-4 text-white">
       <div className="flex items-center gap-2 mb-3">
         <Shield size={18} />
         <h4 className="font-semibold text-sm">Competitive Edge</h4>

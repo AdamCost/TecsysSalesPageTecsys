@@ -1,1 +1,20 @@
 @import "tailwindcss";
+
+:root {
+  /* Tecsys Brand Colors */
+  --tecsys-red: #d32f2f;
+  --tecsys-red-dark: #b71c1c;
+  --tecsys-red-light: #ef5350;
+  --tecsys-gray: #4a4a4a;
+  --tecsys-gray-light: #757575;
+  --tecsys-gray-dark: #212121;
+  --tecsys-surface: #f5f5f5;
+  --tecsys-white: #ffffff;
+  --tecsys-success: #2e7d32;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--tecsys-surface);
+  color: var(--tecsys-gray-dark);
+}

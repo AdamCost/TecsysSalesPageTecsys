@@ -16,7 +16,7 @@ export default function TechBar({ areaId }) {
           const Icon = Icons[iconName];
           return (
             <div key={index} className="flex items-center gap-2 px-3 py-2 bg-white rounded-lg border border-slate-200" title={tech.description}>
-              {Icon && <Icon size={16} className="text-[#0077B6]" />}
+              {Icon && <Icon size={16} className="text-[#d32f2f]" />}
               <span className="text-sm text-slate-700">{tech.name}</span>
             </div>
           );

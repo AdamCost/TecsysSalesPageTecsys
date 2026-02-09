@@ -11,7 +11,7 @@ export default function ValuePropCard({ valueProp, priority }) {
       onClick={() => setIsExpanded(!isExpanded)}
     >
       <div className="p-4 flex items-start gap-3">
-        <span className="flex-shrink-0 w-8 h-8 rounded-full bg-[#0077B6] text-white flex items-center justify-center text-sm font-medium">
+        <span className="flex-shrink-0 w-8 h-8 rounded-full bg-[#d32f2f] text-white flex items-center justify-center text-sm font-medium">
           {priority}
         </span>
         <div className="flex-1">
