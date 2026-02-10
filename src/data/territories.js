@@ -56,6 +56,7 @@ export const territories = [
     position: { x: 88, y: 65 },
     roiBadge: null,
     isDestination: true,
+    expandable: true,
   },
 ];
 
