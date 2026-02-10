@@ -23,13 +23,6 @@ export default function TerritoryNode({ territory }) {
             {Icon && <Icon size={48} className="text-[#4a4a4a] group-hover:text-[#003B5C] transition-colors" />}
           </div>
 
-          {/* Expand indicator for Hospital */}
-          {territory.expandable && (
-            <div className="absolute -bottom-1 -right-1 w-7 h-7 bg-[#003B5C] rounded-full flex items-center justify-center shadow-md">
-              <Icons.ChevronDown size={18} className="text-white" />
-            </div>
-          )}
-
         </div>
 
         {/* Label below icon */}
