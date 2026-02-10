@@ -17,6 +17,13 @@ import DeliveryOperationsHub from './components/detail/DeliveryOperationsHub';
 import DemandPlanningHub from './components/detail/DemandPlanningHub';
 import AnalyticsHub from './components/detail/AnalyticsHub';
 import IntegrationHub from './components/detail/IntegrationHub';
+import AssessmentTool from './components/assessment/AssessmentTool';
+import AssessmentReport from './components/assessment/AssessmentReport';
+import ChampionLanding from './components/champion/ChampionLanding';
+import JourneyTimeline from './components/champion/JourneyTimeline';
+import StakeholderMapper from './components/champion/StakeholderMapper';
+import PersonaPitchView from './components/champion/PersonaPitchView';
+import ResourceLibrary from './components/champion/ResourceLibrary';
 import NotFound from './components/shared/NotFound';
 
 const pageVariants = {
@@ -58,6 +65,13 @@ function AnimatedRoutes() {
           <Route path="/demand-planning" element={<DemandPlanningHub />} />
           <Route path="/analytics" element={<AnalyticsHub />} />
           <Route path="/integration" element={<IntegrationHub />} />
+          <Route path="/assessment" element={<AssessmentTool />} />
+          <Route path="/assessment/report" element={<AssessmentReport />} />
+          <Route path="/champion" element={<ChampionLanding />} />
+          <Route path="/champion/journey" element={<JourneyTimeline />} />
+          <Route path="/champion/stakeholders" element={<StakeholderMapper />} />
+          <Route path="/champion/pitch/:personaId" element={<PersonaPitchView />} />
+          <Route path="/champion/resources" element={<ResourceLibrary />} />
           <Route path="/:territoryId/:subAreaId" element={<AreaDetailView />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
