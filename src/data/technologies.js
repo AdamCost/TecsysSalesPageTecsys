@@ -207,4 +207,38 @@ export const technologies = {
       whyItMatters: 'Goods come to picker. 85% floor space reduction. 300% throughput increase.'
     },
   ],
+  'receiving': [
+    {
+      name: 'Mobile RF Devices',
+      type: 'mobile',
+      description: 'Handheld scanning',
+      icon: 'Smartphone',
+      strategy: 'periodic',
+      whyItMatters: 'Scan ASNs, verify quantities, capture lot/serial/expiry at the dock. Receiving errors drop to near zero.'
+    },
+    {
+      name: 'RFID Portal',
+      type: 'rfid',
+      description: 'Bulk receiving',
+      icon: 'Radio',
+      strategy: 'perpetual',
+      whyItMatters: 'Walk pallets through the portal. Hundreds of items received in seconds. No individual scanning.'
+    },
+    {
+      name: 'ASN Integration',
+      type: 'integration',
+      description: 'Advance ship notice',
+      icon: 'FileText',
+      strategy: 'periodic',
+      whyItMatters: 'Know what\'s coming before it arrives. Match deliveries to POs instantly. Flag discrepancies at the dock.'
+    },
+    {
+      name: 'Dock Door Sensors',
+      type: 'automation',
+      description: 'Truck arrival detection',
+      icon: 'DoorOpen',
+      strategy: 'perpetual',
+      whyItMatters: 'Automatic alerts when trucks arrive. Schedule dock appointments. Eliminate truck congestion.'
+    },
+  ],
 };

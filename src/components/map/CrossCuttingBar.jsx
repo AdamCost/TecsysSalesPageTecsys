@@ -12,6 +12,7 @@ export default function CrossCuttingBar({ layers }) {
     if (layer.id === 'demand-planning') navigate('/demand-planning');
     else if (layer.id === 'analytics') navigate('/analytics');
     else if (layer.id === 'integration') navigate('/integration');
+    else if (layer.id === 'professional-services') navigate('/professional-services');
   };
 
   return (

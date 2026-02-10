@@ -1,6 +1,8 @@
 import { useNavigate } from 'react-router-dom';
 import * as Icons from 'lucide-react';
+import { Star } from 'lucide-react';
 import { useValueProps } from '../../hooks/useValueProps';
+import { useAssessmentContext } from '../../hooks/useAssessmentContext';
 
 // Map sub-areas to their operations hubs (skip intermediate page)
 const hubRoutes = {
@@ -20,14 +22,21 @@ export default function SubAreaCard({ subArea, territoryId, iconFirst = false })
   const Icon = Icons[subArea.icon];
   const valueProps = useValueProps(subArea.id);
   const topValueProp = valueProps[0];
+  const { isSubAreaRecommended, getSubAreaRecommendation, hasAssessmentContext, navigateWithContext } = useAssessmentContext();
+
+  const isRecommended = isSubAreaRecommended(subArea.id, territoryId);
+  const recommendation = getSubAreaRecommendation(subArea.id, territoryId);
 
   // Route directly to hub if available, otherwise to detail view
+  // Preserve assessment context in URL when navigating
   const handleClick = () => {
     const hubRoute = hubRoutes[subArea.id];
-    if (hubRoute) {
-      navigate(hubRoute);
+    const targetRoute = hubRoute || `/${territoryId}/${subArea.id}`;
+
+    if (hasAssessmentContext) {
+      navigateWithContext(targetRoute);
     } else {
-      navigate(`/${territoryId}/${subArea.id}`);
+      navigate(targetRoute);
     }
   };
 
@@ -38,10 +47,17 @@ export default function SubAreaCard({ subArea, territoryId, iconFirst = false })
         onClick={handleClick}
         className="cursor-pointer group"
       >
-        <div className="flex flex-col items-center p-4 bg-white rounded-xl shadow-md border-2 border-slate-100 transition-all duration-200 hover:shadow-lg hover:border-[#003B5C] hover:scale-105">
+        <div className={`relative flex flex-col items-center p-4 bg-white rounded-xl shadow-md border-2 transition-all duration-200 hover:shadow-lg hover:border-[#003B5C] hover:scale-105 ${isRecommended ? 'border-amber-400 ring-2 ring-amber-200' : 'border-slate-100'}`}>
+          {/* Recommended badge */}
+          {isRecommended && (
+            <div className="absolute -top-2 -right-2 w-6 h-6 bg-amber-400 rounded-full flex items-center justify-center shadow-sm">
+              <Star size={12} className="text-white fill-white" />
+            </div>
+          )}
+
           {/* Large icon */}
-          <div className="w-16 h-16 rounded-full bg-slate-50 flex items-center justify-center mb-3 group-hover:bg-[#003B5C]/10 transition-colors">
-            {Icon && <Icon size={32} className="text-[#4a4a4a] group-hover:text-[#003B5C] transition-colors" />}
+          <div className={`w-16 h-16 rounded-full flex items-center justify-center mb-3 group-hover:bg-[#003B5C]/10 transition-colors ${isRecommended ? 'bg-amber-50' : 'bg-slate-50'}`}>
+            {Icon && <Icon size={32} className={`group-hover:text-[#003B5C] transition-colors ${isRecommended ? 'text-amber-600' : 'text-[#4a4a4a]'}`} />}
           </div>
 
           {/* Name */}
@@ -68,19 +84,38 @@ export default function SubAreaCard({ subArea, territoryId, iconFirst = false })
   return (
     <div
       onClick={handleClick}
-      className="bg-white rounded-xl shadow-md border-2 border-slate-100 p-5 cursor-pointer transition-all duration-200 hover:shadow-lg hover:border-[#003B5C] hover:scale-[1.02] group"
+      className={`relative bg-white rounded-xl shadow-md border-2 p-5 cursor-pointer transition-all duration-200 hover:shadow-lg hover:border-[#003B5C] hover:scale-[1.02] group ${isRecommended ? 'border-amber-400 ring-2 ring-amber-200' : 'border-slate-100'}`}
     >
+      {/* Recommended badge */}
+      {isRecommended && (
+        <div className="absolute -top-2 -right-2 px-2 py-0.5 bg-amber-400 text-white text-xs font-medium rounded-full flex items-center gap-1 shadow-sm">
+          <Star size={10} className="fill-white" />
+          Recommended
+        </div>
+      )}
+
       <div className="flex items-center gap-3 mb-3">
-        <div className="w-12 h-12 rounded-xl bg-slate-50 flex items-center justify-center group-hover:bg-[#003B5C]/10 transition-colors">
-          {Icon && <Icon size={24} className="text-[#4a4a4a] group-hover:text-[#003B5C] transition-colors" />}
+        <div className={`w-12 h-12 rounded-xl flex items-center justify-center group-hover:bg-[#003B5C]/10 transition-colors ${isRecommended ? 'bg-amber-50' : 'bg-slate-50'}`}>
+          {Icon && <Icon size={24} className={`group-hover:text-[#003B5C] transition-colors ${isRecommended ? 'text-amber-600' : 'text-[#4a4a4a]'}`} />}
         </div>
         <h3 className="font-bold text-lg text-[#4a4a4a] group-hover:text-[#003B5C] transition-colors">
           {subArea.name}
         </h3>
       </div>
       <p className="text-sm text-slate-600 mb-3">{subArea.description}</p>
-      {topValueProp && (
+
+      {/* Show recommendation headline if available, otherwise top value prop */}
+      {recommendation?.headline ? (
+        <p className="text-sm text-amber-700 font-medium line-clamp-2">{recommendation.headline}</p>
+      ) : topValueProp && (
         <p className="text-sm text-[#003B5C] font-medium line-clamp-2">{topValueProp.statement}</p>
+      )}
+
+      {/* ROI metric from recommendation */}
+      {recommendation?.roi && (
+        <div className="mt-2 inline-flex items-center gap-1 px-2 py-0.5 bg-green-100 text-green-700 text-xs font-medium rounded">
+          {recommendation.roi}
+        </div>
       )}
     </div>
   );

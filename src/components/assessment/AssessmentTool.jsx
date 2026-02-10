@@ -12,6 +12,8 @@ import LeadingExamplesPanel from './LeadingExamplesPanel';
 import {
   assessmentQuestions,
   getQuestionsForType,
+  getQuestionsForPersona,
+  getCategoriesForPersona,
   questionCategories,
   calculateCategoryScore,
   calculateOverallScore,
@@ -28,6 +30,7 @@ export default function AssessmentTool() {
   // State
   const showResults = searchParams.get('results') === 'true';
   const assessmentType = searchParams.get('type') || null;
+  const assessmentPersona = searchParams.get('persona') || null;
   const [currentStep, setCurrentStep] = useState(0);
   const [activeResultTab, setActiveResultTab] = useState('overview');
   const [answers, setAnswers] = useState(() => {
@@ -42,39 +45,51 @@ export default function AssessmentTool() {
     return {};
   });
 
-  // Get questions for current assessment type
+  // Get questions for current assessment type and persona
   const questions = useMemo(() => {
     if (!assessmentType) return [];
+    if (assessmentPersona) {
+      return getQuestionsForPersona(assessmentPersona, assessmentType);
+    }
     return getQuestionsForType(assessmentType);
-  }, [assessmentType]);
+  }, [assessmentType, assessmentPersona]);
+
+  // Get relevant categories for current persona
+  const relevantCategories = useMemo(() => {
+    if (assessmentPersona) {
+      return getCategoriesForPersona(assessmentPersona);
+    }
+    return questionCategories;
+  }, [assessmentPersona]);
 
   // Group questions by category for section-based progress
   const questionsByCategory = useMemo(() => {
     const grouped = {};
-    questionCategories.forEach(cat => {
+    relevantCategories.forEach(cat => {
       grouped[cat.id] = questions.filter(q => q.categoryId === cat.id);
     });
     return grouped;
-  }, [questions]);
+  }, [questions, relevantCategories]);
 
   // Calculate current category and progress
   const currentQuestion = questions[currentStep];
-  const currentCategoryIndex = questionCategories.findIndex(
+  const currentCategoryIndex = relevantCategories.findIndex(
     cat => cat.id === currentQuestion?.categoryId
   );
-  const currentCategory = questionCategories[currentCategoryIndex];
+  const currentCategory = relevantCategories[currentCategoryIndex];
 
-  // Calculate category scores
+  // Calculate category scores (use relevant categories for persona)
   const categoryScores = useMemo(() => {
     const scores = {};
-    questionCategories.forEach(cat => {
+    const categories = assessmentPersona ? relevantCategories : questionCategories;
+    categories.forEach(cat => {
       const score = calculateCategoryScore(answers, cat.id);
       if (score !== null) {
         scores[cat.id] = score;
       }
     });
     return scores;
-  }, [answers]);
+  }, [answers, assessmentPersona, relevantCategories]);
 
   // Legacy area scores for backward compatibility with existing components
   const areaScores = useMemo(() => {
@@ -93,8 +108,10 @@ export default function AssessmentTool() {
   const isComplete = questions.length > 0 && Object.keys(answers).length >= questions.length;
 
   // Handlers
-  const handleSelectType = useCallback((type) => {
-    setSearchParams({ type });
+  const handleSelectType = useCallback((type, persona) => {
+    const params = { type };
+    if (persona) params.persona = persona;
+    setSearchParams(params);
     setCurrentStep(0);
     setAnswers({});
   }, [setSearchParams]);
@@ -112,9 +129,11 @@ export default function AssessmentTool() {
       setCurrentStep(prev => prev + 1);
     } else {
       const encoded = btoa(JSON.stringify(answers));
-      setSearchParams({ results: 'true', type: assessmentType, answers: encoded });
+      const params = { results: 'true', type: assessmentType, answers: encoded };
+      if (assessmentPersona) params.persona = assessmentPersona;
+      setSearchParams(params);
     }
-  }, [currentStep, questions.length, answers, assessmentType, setSearchParams]);
+  }, [currentStep, questions.length, answers, assessmentType, assessmentPersona, setSearchParams]);
 
   const handlePrev = useCallback(() => {
     if (currentStep > 0) {
@@ -259,7 +278,7 @@ export default function AssessmentTool() {
                     Priority Focus Areas
                   </h3>
                   <div className="space-y-3">
-                    {questionCategories
+                    {relevantCategories
                       .map(cat => ({ ...cat, score: categoryScores[cat.id] || 0 }))
                       .sort((a, b) => a.score - b.score)
                       .slice(0, 3)
@@ -371,7 +390,7 @@ export default function AssessmentTool() {
         </div>
         {/* Category progress indicators */}
         <div className="flex gap-1">
-          {questionCategories.map((cat, i) => {
+          {relevantCategories.map((cat, i) => {
             const catQuestions = questionsByCategory[cat.id] || [];
             if (catQuestions.length === 0) return null;
 

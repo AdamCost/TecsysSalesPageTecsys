@@ -38,6 +38,15 @@ export const questionCategories = [
 ];
 
 // Tier markers: 'quick' = all tiers, 'standard' = standard + comprehensive, 'comprehensive' = comprehensive only
+// Persona → Category mapping for filtering
+export const personaCategoryMap = {
+  'supply-chain': ['csc', 'delivery', 'financial', 'integration'],
+  'clinical': ['in-hospital', 'financial'],
+  'pharmacy': ['pharmacy', 'integration'],
+  'cfo': ['financial', 'csc', 'in-hospital'],
+  'it': ['integration', 'financial'],
+};
+
 export const assessmentQuestions = [
   // ═══════════════════════════════════════════════════════════
   // CSC / SELF-DISTRIBUTION (8 questions)
@@ -47,6 +56,7 @@ export const assessmentQuestions = [
     categoryId: 'csc',
     tier: 'quick',
     weight: 1.2,
+    personas: ['supply-chain', 'cfo', 'it'],
     question: 'What level of warehouse automation do you have at your CSC/distribution center?',
     options: [
       { label: 'Mostly manual picking and put-away with paper-based processes', score: 1 },
@@ -61,6 +71,7 @@ export const assessmentQuestions = [
     categoryId: 'csc',
     tier: 'quick',
     weight: 1.1,
+    personas: ['supply-chain', 'clinical', 'cfo'],
     question: 'How do you handle surgical case cart picking?',
     options: [
       { label: 'No centralized case picking - done at each hospital', score: 1 },
@@ -75,6 +86,7 @@ export const assessmentQuestions = [
     categoryId: 'csc',
     tier: 'quick',
     weight: 1.0,
+    personas: ['supply-chain', 'cfo', 'it'],
     question: 'How sophisticated is your demand planning and forecasting?',
     options: [
       { label: 'Reactive ordering based on stockouts or min/max levels', score: 1 },
@@ -89,6 +101,7 @@ export const assessmentQuestions = [
     categoryId: 'csc',
     tier: 'standard',
     weight: 1.0,
+    personas: ['supply-chain', 'pharmacy', 'cfo'],
     question: 'What percentage of pharmacy operations are centralized to your CSC?',
     options: [
       { label: 'No centralized pharmacy operations - all at hospital level', score: 1 },
@@ -103,6 +116,7 @@ export const assessmentQuestions = [
     categoryId: 'csc',
     tier: 'standard',
     weight: 0.9,
+    personas: ['supply-chain', 'clinical', 'cfo'],
     question: 'Do you produce custom packs or kits at your CSC?',
     options: [
       { label: 'No custom pack or kit capabilities', score: 1 },
@@ -117,6 +131,7 @@ export const assessmentQuestions = [
     categoryId: 'csc',
     tier: 'comprehensive',
     weight: 0.8,
+    personas: ['supply-chain', 'clinical', 'cfo'],
     question: 'How do you handle homecare/DME distribution?',
     options: [
       { label: 'No homecare distribution capabilities', score: 1 },
@@ -131,6 +146,7 @@ export const assessmentQuestions = [
     categoryId: 'csc',
     tier: 'comprehensive',
     weight: 0.9,
+    personas: ['supply-chain', 'pharmacy', 'cfo'],
     question: 'How do you manage temperature-controlled logistics?',
     options: [
       { label: 'No formal cold chain management', score: 1 },
@@ -145,6 +161,7 @@ export const assessmentQuestions = [
     categoryId: 'csc',
     tier: 'comprehensive',
     weight: 0.8,
+    personas: ['supply-chain', 'it', 'cfo'],
     question: 'What automation technologies are deployed at your CSC?',
     options: [
       { label: 'No automation - fully manual operations', score: 1 },
@@ -163,6 +180,7 @@ export const assessmentQuestions = [
     categoryId: 'in-hospital',
     tier: 'quick',
     weight: 1.1,
+    personas: ['supply-chain', 'clinical', 'cfo'],
     question: 'How do you manage PAR levels on nursing units?',
     options: [
       { label: 'Manual counts with paper-based ordering', score: 1 },
@@ -177,6 +195,7 @@ export const assessmentQuestions = [
     categoryId: 'in-hospital',
     tier: 'quick',
     weight: 1.2,
+    personas: ['supply-chain', 'clinical', 'cfo', 'it'],
     question: 'How integrated is your surgical schedule with supply chain?',
     options: [
       { label: 'No integration - supplies pulled day-of from general stock', score: 1 },
@@ -191,6 +210,7 @@ export const assessmentQuestions = [
     categoryId: 'in-hospital',
     tier: 'quick',
     weight: 1.1,
+    personas: ['supply-chain', 'clinical', 'cfo'],
     question: 'How accurate is your charge capture for supplies?',
     options: [
       { label: 'Significant missed charges - mostly manual reconciliation', score: 1 },
@@ -205,6 +225,7 @@ export const assessmentQuestions = [
     categoryId: 'in-hospital',
     tier: 'standard',
     weight: 1.0,
+    personas: ['supply-chain', 'clinical', 'pharmacy', 'cfo'],
     question: 'How do you track and manage product expiration?',
     options: [
       { label: 'Manual checks - significant waste from expired products', score: 1 },
@@ -219,6 +240,7 @@ export const assessmentQuestions = [
     categoryId: 'in-hospital',
     tier: 'standard',
     weight: 1.0,
+    personas: ['supply-chain', 'clinical', 'cfo'],
     question: 'How do you manage high-value specialty items in Cath Lab/IR?',
     options: [
       { label: 'Manual tracking with periodic physical counts', score: 1 },
@@ -233,6 +255,7 @@ export const assessmentQuestions = [
     categoryId: 'in-hospital',
     tier: 'standard',
     weight: 0.9,
+    personas: ['supply-chain', 'cfo'],
     question: 'How efficient are your central store operations?',
     options: [
       { label: 'Paper-based with significant picking errors', score: 1 },
@@ -247,6 +270,7 @@ export const assessmentQuestions = [
     categoryId: 'in-hospital',
     tier: 'comprehensive',
     weight: 0.9,
+    personas: ['supply-chain', 'clinical', 'it', 'cfo'],
     question: 'What is your RFID adoption level across clinical areas?',
     options: [
       { label: 'No RFID deployment', score: 1 },
@@ -261,6 +285,7 @@ export const assessmentQuestions = [
     categoryId: 'in-hospital',
     tier: 'comprehensive',
     weight: 0.8,
+    personas: ['supply-chain', 'cfo'],
     question: 'How do you manage consignment inventory?',
     options: [
       { label: 'No formal consignment tracking', score: 1 },
@@ -275,6 +300,7 @@ export const assessmentQuestions = [
     categoryId: 'in-hospital',
     tier: 'comprehensive',
     weight: 0.9,
+    personas: ['supply-chain', 'clinical', 'cfo'],
     question: 'How do you track tissue and implants?',
     options: [
       { label: 'Paper logs with manual documentation', score: 1 },
@@ -289,6 +315,7 @@ export const assessmentQuestions = [
     categoryId: 'in-hospital',
     tier: 'comprehensive',
     weight: 1.0,
+    personas: ['supply-chain', 'clinical', 'cfo'],
     question: 'What is your OR cancellation rate due to supply issues?',
     options: [
       { label: 'Frequent cancellations (>5% of cases)', score: 1 },
@@ -303,6 +330,7 @@ export const assessmentQuestions = [
     categoryId: 'in-hospital',
     tier: 'comprehensive',
     weight: 1.0,
+    personas: ['clinical', 'cfo'],
     question: 'How much time do clinicians spend on supply-related activities?',
     options: [
       { label: 'Significant time (>20% of shift)', score: 1 },
@@ -317,6 +345,7 @@ export const assessmentQuestions = [
     categoryId: 'in-hospital',
     tier: 'standard',
     weight: 1.0,
+    personas: ['supply-chain', 'clinical', 'it', 'cfo'],
     question: 'How standardized are supply practices across your facilities?',
     options: [
       { label: 'Each facility operates independently with different processes', score: 1 },
@@ -335,6 +364,7 @@ export const assessmentQuestions = [
     categoryId: 'pharmacy',
     tier: 'quick',
     weight: 1.1,
+    personas: ['pharmacy', 'cfo'],
     question: 'How do you manage your 340B program?',
     options: [
       { label: 'No 340B program or manual tracking only', score: 1 },
@@ -349,6 +379,7 @@ export const assessmentQuestions = [
     categoryId: 'pharmacy',
     tier: 'quick',
     weight: 1.0,
+    personas: ['pharmacy', 'it'],
     question: 'What is your DSCSA compliance level?',
     options: [
       { label: 'Manual lot tracking with paper documentation', score: 1 },
@@ -363,6 +394,7 @@ export const assessmentQuestions = [
     categoryId: 'pharmacy',
     tier: 'standard',
     weight: 1.0,
+    personas: ['pharmacy', 'it'],
     question: 'How do you manage ADM (automated dispensing machine) replenishment?',
     options: [
       { label: 'Manual replenishment based on cabinet alerts', score: 1 },
@@ -377,6 +409,7 @@ export const assessmentQuestions = [
     categoryId: 'pharmacy',
     tier: 'standard',
     weight: 1.0,
+    personas: ['pharmacy', 'clinical'],
     question: 'How do you track controlled substances?',
     options: [
       { label: 'Paper logs and manual counts', score: 1 },
@@ -391,6 +424,7 @@ export const assessmentQuestions = [
     categoryId: 'pharmacy',
     tier: 'comprehensive',
     weight: 0.8,
+    personas: ['pharmacy', 'it'],
     question: 'How do you handle NDC complexity (many-to-one relationships)?',
     options: [
       { label: 'Manual mapping with frequent errors', score: 1 },
@@ -405,6 +439,7 @@ export const assessmentQuestions = [
     categoryId: 'pharmacy',
     tier: 'comprehensive',
     weight: 0.9,
+    personas: ['pharmacy', 'supply-chain'],
     question: 'What are your compounding/repackaging capabilities?',
     options: [
       { label: 'No in-house compounding', score: 1 },
@@ -419,6 +454,7 @@ export const assessmentQuestions = [
     categoryId: 'pharmacy',
     tier: 'comprehensive',
     weight: 0.8,
+    personas: ['pharmacy', 'cfo'],
     question: 'How integrated is your specialty pharmacy?',
     options: [
       { label: 'No specialty pharmacy or fully outsourced', score: 1 },
@@ -433,6 +469,7 @@ export const assessmentQuestions = [
     categoryId: 'pharmacy',
     tier: 'standard',
     weight: 0.9,
+    personas: ['pharmacy', 'supply-chain', 'clinical'],
     question: 'How do you manage drug shortages?',
     options: [
       { label: 'Reactive - find out when we run out', score: 1 },
@@ -451,6 +488,7 @@ export const assessmentQuestions = [
     categoryId: 'delivery',
     tier: 'quick',
     weight: 1.0,
+    personas: ['supply-chain', 'cfo'],
     question: 'How do you manage your fleet logistics?',
     options: [
       { label: 'No formal fleet management - ad-hoc deliveries', score: 1 },
@@ -465,6 +503,7 @@ export const assessmentQuestions = [
     categoryId: 'delivery',
     tier: 'quick',
     weight: 1.0,
+    personas: ['supply-chain', 'it', 'cfo'],
     question: 'What visibility do you have into goods in transit?',
     options: [
       { label: 'No tracking - shipments are unknown until arrival', score: 1 },
@@ -479,6 +518,7 @@ export const assessmentQuestions = [
     categoryId: 'delivery',
     tier: 'standard',
     weight: 0.9,
+    personas: ['supply-chain', 'clinical', 'cfo'],
     question: 'Do you support home delivery for patients?',
     options: [
       { label: 'No home delivery capabilities', score: 1 },
@@ -493,6 +533,7 @@ export const assessmentQuestions = [
     categoryId: 'delivery',
     tier: 'comprehensive',
     weight: 0.8,
+    personas: ['supply-chain', 'cfo'],
     question: 'How optimized is your courier dispatch?',
     options: [
       { label: 'Manual dispatch with phone/radio coordination', score: 1 },
@@ -507,6 +548,7 @@ export const assessmentQuestions = [
     categoryId: 'delivery',
     tier: 'comprehensive',
     weight: 0.9,
+    personas: ['supply-chain', 'pharmacy', 'cfo'],
     question: 'How do you manage cold chain during delivery?',
     options: [
       { label: 'Basic coolers with no monitoring', score: 1 },
@@ -525,6 +567,7 @@ export const assessmentQuestions = [
     categoryId: 'financial',
     tier: 'quick',
     weight: 1.1,
+    personas: ['supply-chain', 'cfo', 'it'],
     question: 'How visible is your total supply chain spend?',
     options: [
       { label: 'Limited visibility - fragmented across systems', score: 1 },
@@ -539,6 +582,7 @@ export const assessmentQuestions = [
     categoryId: 'financial',
     tier: 'quick',
     weight: 1.1,
+    personas: ['supply-chain', 'clinical', 'cfo'],
     question: 'How accurate is your case costing?',
     options: [
       { label: 'No case costing - estimated from historical averages', score: 1 },
@@ -553,6 +597,7 @@ export const assessmentQuestions = [
     categoryId: 'financial',
     tier: 'standard',
     weight: 1.0,
+    personas: ['supply-chain', 'cfo'],
     question: 'How well do you track inventory investment across the enterprise?',
     options: [
       { label: 'No enterprise-wide inventory tracking', score: 1 },
@@ -567,6 +612,7 @@ export const assessmentQuestions = [
     categoryId: 'financial',
     tier: 'comprehensive',
     weight: 0.9,
+    personas: ['supply-chain', 'cfo'],
     question: 'How do you monitor contract compliance?',
     options: [
       { label: 'Manual review with limited visibility', score: 1 },
@@ -581,6 +627,7 @@ export const assessmentQuestions = [
     categoryId: 'financial',
     tier: 'comprehensive',
     weight: 0.9,
+    personas: ['supply-chain', 'pharmacy', 'cfo'],
     question: 'How do you measure and manage shrinkage/waste?',
     options: [
       { label: 'No formal measurement', score: 1 },
@@ -595,6 +642,7 @@ export const assessmentQuestions = [
     categoryId: 'financial',
     tier: 'standard',
     weight: 1.0,
+    personas: ['supply-chain', 'cfo', 'it'],
     question: 'What analytics capabilities do you have for supply chain?',
     options: [
       { label: 'Basic reports only - limited analysis capability', score: 1 },
@@ -613,6 +661,7 @@ export const assessmentQuestions = [
     categoryId: 'integration',
     tier: 'quick',
     weight: 1.1,
+    personas: ['supply-chain', 'it', 'cfo'],
     question: 'How integrated is your supply chain with your ERP/financials?',
     options: [
       { label: 'Separate systems with manual data entry', score: 1 },
@@ -627,6 +676,7 @@ export const assessmentQuestions = [
     categoryId: 'integration',
     tier: 'quick',
     weight: 1.2,
+    personas: ['supply-chain', 'clinical', 'pharmacy', 'it'],
     question: 'How integrated is supply chain with your EMR (Epic/Cerner)?',
     options: [
       { label: 'No integration - completely separate systems', score: 1 },
@@ -641,6 +691,7 @@ export const assessmentQuestions = [
     categoryId: 'integration',
     tier: 'standard',
     weight: 1.0,
+    personas: ['supply-chain', 'it', 'cfo'],
     question: 'How many separate systems do you use for supply chain?',
     options: [
       { label: '10+ separate systems with limited integration', score: 1 },
@@ -655,6 +706,7 @@ export const assessmentQuestions = [
     categoryId: 'integration',
     tier: 'comprehensive',
     weight: 0.8,
+    personas: ['it'],
     question: 'What is your integration architecture?',
     options: [
       { label: 'Mostly file-based (flat files, FTP)', score: 1 },
@@ -669,6 +721,7 @@ export const assessmentQuestions = [
     categoryId: 'integration',
     tier: 'comprehensive',
     weight: 0.9,
+    personas: ['supply-chain', 'it'],
     question: 'How real-time is your data flow between systems?',
     options: [
       { label: 'Batch only (daily or less frequent)', score: 1 },
@@ -683,6 +736,7 @@ export const assessmentQuestions = [
     categoryId: 'integration',
     tier: 'standard',
     weight: 0.9,
+    personas: ['supply-chain', 'clinical', 'it'],
     question: 'What is the user experience across supply chain systems?',
     options: [
       { label: 'Multiple logins, no SSO, different interfaces', score: 1 },
@@ -703,6 +757,25 @@ export function getQuestionsForType(type) {
     const questionTier = tierOrder[q.tier] || 3;
     return questionTier <= targetTier;
   });
+}
+
+// Helper function to get questions for a specific persona and assessment type
+export function getQuestionsForPersona(personaId, type) {
+  const tierOrder = { quick: 1, standard: 2, comprehensive: 3 };
+  const targetTier = tierOrder[type] || 3;
+
+  return assessmentQuestions.filter(q => {
+    const questionTier = tierOrder[q.tier] || 3;
+    const matchesTier = questionTier <= targetTier;
+    const matchesPersona = !q.personas || q.personas.includes(personaId);
+    return matchesTier && matchesPersona;
+  });
+}
+
+// Get categories relevant for a persona
+export function getCategoriesForPersona(personaId) {
+  const relevantCategories = personaCategoryMap[personaId] || Object.keys(personaCategoryMap['supply-chain']);
+  return questionCategories.filter(cat => relevantCategories.includes(cat.id));
 }
 
 // Helper function to get questions by category

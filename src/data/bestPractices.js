@@ -7,6 +7,7 @@ export const bestPractices = {
   // ═══════════════════════════════════════════════════════════
   'csc-automation': {
     categoryId: 'csc',
+    personas: ['supply-chain', 'cfo', 'it'],
     leadingDescription: 'Fully automated warehouse with robotics, voice picking, and real-time orchestration',
     leadingExamples: [
       { name: 'Intermountain Health', highlight: 'AutoStore + voice picking, 500+ lines/hour throughput' },
@@ -24,6 +25,7 @@ export const bestPractices = {
   },
   'csc-case-picking': {
     categoryId: 'csc',
+    personas: ['supply-chain', 'clinical', 'cfo'],
     leadingDescription: 'Centralized case cart assembly with preference card sync and real-time schedule integration',
     leadingExamples: [
       { name: 'Vanderbilt', highlight: 'Case carts built 24hrs ahead with 99% accuracy' },
@@ -41,6 +43,7 @@ export const bestPractices = {
   },
   'csc-demand-planning': {
     categoryId: 'csc',
+    personas: ['supply-chain', 'cfo', 'it'],
     leadingDescription: 'ML-powered demand forecasting with procedure-based and demographic demand sensing',
     leadingExamples: [
       { name: 'Prisma Health', highlight: 'Predictive analytics reduced stockouts by 60%' },
@@ -58,6 +61,7 @@ export const bestPractices = {
   },
   'csc-pharma-centralization': {
     categoryId: 'csc',
+    personas: ['supply-chain', 'pharmacy', 'cfo'],
     leadingDescription: '80-90% of pharmacy operations centralized to CSC including compounding and repackaging',
     leadingExamples: [
       { name: 'UW Medicine', highlight: '85% pharmacy centralization with full compounding' },
@@ -75,6 +79,7 @@ export const bestPractices = {
   },
   'csc-custom-packs': {
     categoryId: 'csc',
+    personas: ['supply-chain', 'clinical', 'cfo'],
     leadingDescription: 'Full custom pack program with sterile/non-sterile capabilities and procedure optimization',
     leadingExamples: [
       { name: 'Sanford Health', highlight: 'Custom procedure packs reduce OR setup time by 30%' },
@@ -91,6 +96,7 @@ export const bestPractices = {
   },
   'csc-homecare': {
     categoryId: 'csc',
+    personas: ['supply-chain', 'clinical', 'cfo'],
     leadingDescription: 'Full hospital-at-home supply chain with patient-specific kitting and real-time tracking',
     leadingExamples: [
       { name: 'Intermountain', highlight: 'Hospital-at-home program fully integrated with CSC' },
@@ -111,6 +117,7 @@ export const bestPractices = {
   // ═══════════════════════════════════════════════════════════
   'hospital-par-management': {
     categoryId: 'in-hospital',
+    personas: ['supply-chain', 'clinical', 'cfo'],
     leadingDescription: 'AI-optimized PAR levels with demand-driven replenishment and perpetual inventory',
     leadingExamples: [
       { name: 'CHUM', highlight: 'RFID-enabled PAR management across all nursing units' },
@@ -127,6 +134,7 @@ export const bestPractices = {
   },
   'hospital-or-integration': {
     categoryId: 'in-hospital',
+    personas: ['supply-chain', 'clinical', 'cfo', 'it'],
     leadingDescription: 'Surgical schedule automatically drives supply chain with real-time inventory validation',
     leadingExamples: [
       { name: 'Vanderbilt', highlight: 'Case carts built 24hrs ahead, 99% accuracy' },
@@ -144,6 +152,7 @@ export const bestPractices = {
   },
   'hospital-charge-capture': {
     categoryId: 'in-hospital',
+    personas: ['supply-chain', 'clinical', 'cfo'],
     leadingDescription: 'Real-time charge capture with EMR integration and 98%+ accuracy',
     leadingExamples: [
       { name: 'UNC Health', highlight: '98%+ charge capture accuracy with Epic integration' },
@@ -160,6 +169,7 @@ export const bestPractices = {
   },
   'hospital-expiry': {
     categoryId: 'in-hospital',
+    personas: ['supply-chain', 'clinical', 'pharmacy', 'cfo'],
     leadingDescription: 'Real-time expiry tracking with FEFO logic and proactive redistribution',
     leadingExamples: [
       { name: 'Corewell', highlight: 'Reduced expiry waste by 70% with FEFO automation' },
@@ -176,6 +186,7 @@ export const bestPractices = {
   },
   'hospital-cath-lab': {
     categoryId: 'in-hospital',
+    personas: ['supply-chain', 'clinical', 'cfo'],
     leadingDescription: 'RFID smart cabinets with automated tracking, consignment, and usage analytics',
     leadingExamples: [
       { name: 'UNC Health', highlight: 'RFID cabinets track all high-value devices' },
@@ -192,6 +203,7 @@ export const bestPractices = {
   },
   'hospital-standardization': {
     categoryId: 'in-hospital',
+    personas: ['supply-chain', 'clinical', 'it', 'cfo'],
     leadingDescription: 'Fully standardized processes - same workflow everywhere, any staff can work anywhere',
     leadingExamples: [
       { name: 'Mercy', highlight: 'Standard processes across 40+ hospitals' },
@@ -212,6 +224,7 @@ export const bestPractices = {
   // ═══════════════════════════════════════════════════════════
   'pharmacy-340b': {
     categoryId: 'pharmacy',
+    personas: ['pharmacy', 'cfo'],
     leadingDescription: 'Optimized 340B with real-time compliance, GPO accumulator, and maximum capture',
     leadingExamples: [
       { name: 'UW Medicine', highlight: 'Centralized 340B maximizes eligible purchases' },
@@ -228,6 +241,7 @@ export const bestPractices = {
   },
   'pharmacy-dscsa': {
     categoryId: 'pharmacy',
+    personas: ['pharmacy', 'it'],
     leadingDescription: 'Complete track-and-trace with EPCIS integration and proactive recall management',
     leadingExamples: [
       { name: 'Intermountain', highlight: 'Full EPCIS integration with all trading partners' },
@@ -244,6 +258,7 @@ export const bestPractices = {
   },
   'pharmacy-adm': {
     categoryId: 'pharmacy',
+    personas: ['pharmacy', 'it'],
     leadingDescription: 'Predictive replenishment across all ADM vendors with demand-based optimization',
     leadingExamples: [
       { name: 'St. Luke\'s', highlight: 'Unified ADM replenishment across Omnicell and BD' },
@@ -260,6 +275,7 @@ export const bestPractices = {
   },
   'pharmacy-controlled': {
     categoryId: 'pharmacy',
+    personas: ['pharmacy', 'clinical'],
     leadingDescription: 'AI-powered monitoring with proactive diversion detection and full chain of custody',
     leadingExamples: [
       { name: 'Parkview', highlight: 'Diversion detection reduced incidents 90%' },
@@ -276,6 +292,7 @@ export const bestPractices = {
   },
   'pharmacy-shortage': {
     categoryId: 'pharmacy',
+    personas: ['pharmacy', 'supply-chain', 'clinical'],
     leadingDescription: 'Predictive shortage intelligence with automated substitution and alternative sourcing',
     leadingExamples: [
       { name: 'Texas Children\'s', highlight: 'HHS shortage data integrated into ordering' },
@@ -296,6 +313,7 @@ export const bestPractices = {
   // ═══════════════════════════════════════════════════════════
   'delivery-fleet': {
     categoryId: 'delivery',
+    personas: ['supply-chain', 'cfo'],
     leadingDescription: 'AI-optimized fleet with dynamic routing, load optimization, and demand prediction',
     leadingExamples: [
       { name: 'Intermountain', highlight: 'Fleet optimization reduced costs 15%' },
@@ -312,6 +330,7 @@ export const bestPractices = {
   },
   'delivery-tracking': {
     categoryId: 'delivery',
+    personas: ['supply-chain', 'it', 'cfo'],
     leadingDescription: 'Full visibility with ETA predictions, exception alerts, and proof of delivery',
     leadingExamples: [
       { name: 'Parkview', highlight: 'Real-time tracking for every shipment' },
@@ -328,6 +347,7 @@ export const bestPractices = {
   },
   'delivery-home': {
     categoryId: 'delivery',
+    personas: ['supply-chain', 'clinical', 'cfo'],
     leadingDescription: 'Full home care supply chain with patient notifications and real-time visibility',
     leadingExamples: [
       { name: 'Intermountain', highlight: 'Home delivery integrated with hospital-at-home' },
@@ -348,6 +368,7 @@ export const bestPractices = {
   // ═══════════════════════════════════════════════════════════
   'financial-visibility': {
     categoryId: 'financial',
+    personas: ['supply-chain', 'cfo', 'it'],
     leadingDescription: 'Full visibility with predictive spend analytics and real-time dashboards',
     leadingExamples: [
       { name: 'Corewell', highlight: 'Real-time spend visibility across entire network' },
@@ -364,6 +385,7 @@ export const bestPractices = {
   },
   'financial-case-costing': {
     categoryId: 'financial',
+    personas: ['supply-chain', 'clinical', 'cfo'],
     leadingDescription: 'Real-time case costing with variance analytics and payer negotiation data',
     leadingExamples: [
       { name: 'Vanderbilt', highlight: 'True case costs drive payer negotiations' },
@@ -380,6 +402,7 @@ export const bestPractices = {
   },
   'financial-analytics': {
     categoryId: 'financial',
+    personas: ['supply-chain', 'cfo', 'it'],
     leadingDescription: 'Predictive analytics with ML-powered insights and custom dashboards',
     leadingExamples: [
       { name: 'Wellstar', highlight: 'ML forecasting improved inventory turns 25%' },
@@ -400,6 +423,7 @@ export const bestPractices = {
   // ═══════════════════════════════════════════════════════════
   'integration-erp': {
     categoryId: 'integration',
+    personas: ['supply-chain', 'it', 'cfo'],
     leadingDescription: 'Real-time API integration with unified data model across ERP, supply chain, and analytics',
     leadingExamples: [
       { name: 'Corewell', highlight: 'Real-time Workday integration via API' },
@@ -416,6 +440,7 @@ export const bestPractices = {
   },
   'integration-emr': {
     categoryId: 'integration',
+    personas: ['supply-chain', 'clinical', 'pharmacy', 'it'],
     leadingDescription: 'Supply chain runs as a tab in EMR - clinicians never leave their workflow',
     leadingExamples: [
       { name: 'UNC Health', highlight: 'Tecsys runs as tab inside Epic' },
@@ -432,6 +457,7 @@ export const bestPractices = {
   },
   'integration-systems': {
     categoryId: 'integration',
+    personas: ['supply-chain', 'it', 'cfo'],
     leadingDescription: 'Single platform for all supply chain functions - one system, not ten',
     leadingExamples: [
       { name: 'Mercy', highlight: 'Consolidated from 12 systems to Tecsys platform' },
@@ -457,6 +483,17 @@ export function getBestPracticeForQuestion(questionId) {
 export function getBestPracticesForCategory(categoryId) {
   return Object.entries(bestPractices)
     .filter(([_, bp]) => bp.categoryId === categoryId)
+    .map(([id, bp]) => ({ id, ...bp }));
+}
+
+// Get best practices for a category filtered by persona
+export function getBestPracticesForPersona(categoryId, personaId) {
+  return Object.entries(bestPractices)
+    .filter(([_, bp]) => {
+      const matchesCategory = bp.categoryId === categoryId;
+      const matchesPersona = !bp.personas || bp.personas.includes(personaId);
+      return matchesCategory && matchesPersona;
+    })
     .map(([id, bp]) => ({ id, ...bp }));
 }
 

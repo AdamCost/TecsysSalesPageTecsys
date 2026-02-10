@@ -24,6 +24,7 @@ import {
   Clipboard,
   Settings,
 } from 'lucide-react';
+import SupplyTechnologiesPanel from './SupplyTechnologiesPanel';
 
 const tabs = [
   { id: 'case-cart', label: 'Case Cart Management', icon: ShoppingCart },
@@ -483,41 +484,8 @@ export default function OROperationsHub() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="space-y-6"
             >
-              <div className="bg-gradient-to-r from-[#003B5C] to-[#003B5C] rounded-xl p-6 text-white">
-                <h3 className="text-lg font-bold mb-2">Hardware Agnostic</h3>
-                <p className="text-blue-100">
-                  Mix and match technologies based on OR needs. Touch screens for general capture,
-                  RFID for high-value items, voice for case cart picking.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-                {orTechnologies.map((tech, index) => {
-                  const TechIcon = tech.icon;
-                  return (
-                    <motion.div
-                      key={tech.name}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: index * 0.05 }}
-                      className="bg-white rounded-xl shadow-sm border border-slate-200 p-4"
-                    >
-                      <div className="flex items-center gap-3 mb-2">
-                        <div className="w-10 h-10 rounded-lg bg-[#003B5C]/10 flex items-center justify-center">
-                          <TechIcon size={20} className="text-[#003B5C]" />
-                        </div>
-                        <p className="font-semibold text-[#003B5C]">{tech.name}</p>
-                      </div>
-                      <p className="text-sm text-slate-600 mb-2">{tech.desc}</p>
-                      <span className="text-xs px-2 py-1 rounded-full bg-slate-100 text-slate-600">
-                        {tech.useCase}
-                      </span>
-                    </motion.div>
-                  );
-                })}
-              </div>
+              <SupplyTechnologiesPanel areaType="operating-rooms" />
             </motion.div>
           )}
         </AnimatePresence>

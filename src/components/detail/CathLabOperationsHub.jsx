@@ -19,6 +19,7 @@ import {
   BarChart3,
   RefreshCw,
 } from 'lucide-react';
+import SupplyTechnologiesPanel from './SupplyTechnologiesPanel';
 
 const tabs = [
   { id: 'high-value', label: 'High-Value Tracking', icon: Radio },
@@ -283,41 +284,8 @@ export default function CathLabOperationsHub() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="space-y-6"
             >
-              <div className="bg-gradient-to-r from-[#003B5C] to-[#003B5C] rounded-xl p-6 text-white">
-                <h3 className="text-lg font-bold mb-2">Purpose-Built for High-Value Environments</h3>
-                <p className="text-blue-100">
-                  RFID smart cabinets for automatic tracking. Touch screens for quick capture.
-                  ESL labels for expiry visibility.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                {cathLabTech.map((tech, index) => (
-                  <motion.div
-                    key={tech.name}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.05 }}
-                    className="bg-white rounded-xl shadow-sm border border-slate-200 p-4"
-                  >
-                    <div className="flex items-center gap-3 mb-2">
-                      <div
-                        className="w-10 h-10 rounded-lg flex items-center justify-center"
-                        style={{ backgroundColor: `${tech.color}15` }}
-                      >
-                        <Radio size={20} style={{ color: tech.color }} />
-                      </div>
-                      <p className="font-semibold text-[#003B5C]">{tech.name}</p>
-                    </div>
-                    <p className="text-sm text-slate-600 mb-2">{tech.desc}</p>
-                    <span className="text-xs px-2 py-1 rounded-full bg-slate-100 text-slate-600">
-                      {tech.useCase}
-                    </span>
-                  </motion.div>
-                ))}
-              </div>
+              <SupplyTechnologiesPanel areaType="cath-lab" />
             </motion.div>
           )}
         </AnimatePresence>

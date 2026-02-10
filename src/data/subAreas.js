@@ -13,7 +13,7 @@ export const subAreas = [
   { id: 'cath-lab-ir', territoryId: 'in-hospital', name: 'Cath Lab & IR', description: 'Specialty items, expiry tracking, case costing', icon: 'Activity' },
   { id: 'operating-rooms', territoryId: 'in-hospital', name: 'Operating Rooms', description: 'Case cart management, preference cards, EMR integration', icon: 'Syringe' },
   { id: 'hospital-pharmacy', territoryId: 'in-hospital', name: 'Pharmacy', description: 'PIMS, ADM replenishment, controlled substances, 340B', icon: 'Pill' },
-  { id: 'receiving', territoryId: 'in-hospital', name: 'Receiving', description: 'Dock operations, DSCSA verification, put-away', icon: 'PackageOpen' },
+  { id: 'receiving', territoryId: 'in-hospital', name: 'Receiving', description: 'Dock operations, ASN matching, DSCSA verification, exception handling, put-away optimization', icon: 'PackageOpen' },
 
   // Delivery Sub-Areas
   { id: 'delivery-tracking', territoryId: 'delivery', name: 'Delivery Tracking', description: 'Real-time package visibility, proof of delivery', icon: 'MapPin' },

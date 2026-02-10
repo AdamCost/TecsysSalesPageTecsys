@@ -17,6 +17,7 @@ import DeliveryOperationsHub from './components/detail/DeliveryOperationsHub';
 import DemandPlanningHub from './components/detail/DemandPlanningHub';
 import AnalyticsHub from './components/detail/AnalyticsHub';
 import IntegrationHub from './components/detail/IntegrationHub';
+import ProfessionalServicesHub from './components/detail/ProfessionalServicesHub';
 import AssessmentTool from './components/assessment/AssessmentTool';
 import AssessmentReport from './components/assessment/AssessmentReport';
 import ChampionLanding from './components/champion/ChampionLanding';
@@ -65,6 +66,7 @@ function AnimatedRoutes() {
           <Route path="/demand-planning" element={<DemandPlanningHub />} />
           <Route path="/analytics" element={<AnalyticsHub />} />
           <Route path="/integration" element={<IntegrationHub />} />
+          <Route path="/professional-services" element={<ProfessionalServicesHub />} />
           <Route path="/assessment" element={<AssessmentTool />} />
           <Route path="/assessment/report" element={<AssessmentReport />} />
           <Route path="/champion" element={<ChampionLanding />} />

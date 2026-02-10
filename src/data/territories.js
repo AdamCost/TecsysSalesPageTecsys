@@ -64,6 +64,7 @@ export const crossCuttingLayers = [
   { id: 'demand-planning', name: 'Demand Planning', description: 'Demand planning & order management, forecasting, procurement.', icon: 'TrendingUp' },
   { id: 'analytics', name: 'Analytics / TecsysIQ', description: 'Custom dashboards, apps, ML forecasting.', icon: 'BarChart3' },
   { id: 'integration', name: 'Integration Engine', description: 'Agnostic interface engine. Workday, Oracle, Epic, Cerner.', icon: 'Plug' },
+  { id: 'professional-services', name: 'Professional Services', description: 'Expert guidance from implementation to optimization. Your dedicated team.', icon: 'Users' },
 ];
 
 export const inventoryFlows = [
