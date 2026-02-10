@@ -157,17 +157,27 @@ export default function DeliveryOperationsHub() {
               <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
                 <h4 className="font-semibold text-[#003B5C] mb-4">Fleet Workflow</h4>
                 <div className="flex items-center justify-between">
-                  {['Schedule', 'Dispatch', 'Route', 'Deliver', 'Confirm'].map((step, i) => (
-                    <div key={step} className="flex items-center">
-                      <div className="text-center">
-                        <div className="w-14 h-14 rounded-full bg-amber-100 flex items-center justify-center mx-auto mb-2">
-                          <span className="font-bold text-[#F59E0B]">{i + 1}</span>
+                  {[
+                    { step: 'Schedule', icon: Clock, desc: 'Plan delivery windows' },
+                    { step: 'Dispatch', icon: Radio, desc: 'Assign drivers & vehicles' },
+                    { step: 'Route', icon: Route, desc: 'Optimize multi-stop routes' },
+                    { step: 'Deliver', icon: Truck, desc: 'Execute deliveries' },
+                    { step: 'Confirm', icon: CheckCircle, desc: 'Capture proof of delivery' },
+                  ].map((item, i) => {
+                    const StepIcon = item.icon;
+                    return (
+                      <div key={item.step} className="flex items-center">
+                        <div className="text-center">
+                          <div className="w-14 h-14 rounded-full bg-amber-100 flex items-center justify-center mx-auto mb-2 group hover:bg-[#F59E0B] transition-colors cursor-default">
+                            <StepIcon size={24} className="text-[#F59E0B] group-hover:text-white transition-colors" />
+                          </div>
+                          <p className="text-sm font-medium text-slate-700">{item.step}</p>
+                          <p className="text-xs text-slate-500 mt-0.5 max-w-[100px]">{item.desc}</p>
                         </div>
-                        <p className="text-sm text-slate-600">{step}</p>
+                        {i < 4 && <div className="w-8 h-px bg-slate-300 mx-2" />}
                       </div>
-                      {i < 4 && <div className="w-8 h-px bg-slate-300 mx-2" />}
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </motion.div>
