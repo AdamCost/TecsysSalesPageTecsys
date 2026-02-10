@@ -258,7 +258,7 @@ export default function AssessmentReport() {
               <div className="flex items-center gap-2 text-blue-700 font-semibold mb-2">
                 <DollarSign size={16} /> Potential Impact
               </div>
-              <div className="text-2xl font-bold text-blue-800">{estimatedROI.low}-{estimatedROI.high}%</div>
+              <div className="text-2xl font-bold text-blue-800">{estimatedROI.low.toFixed(0)}-{estimatedROI.high.toFixed(0)}%</div>
               <p className="text-sm text-blue-600 mt-1">Estimated supply chain savings</p>
             </div>
           </div>
@@ -384,7 +384,7 @@ export default function AssessmentReport() {
               <p className="text-sm text-white/70">Phased implementation roadmap</p>
             </div>
           </div>
-          <div className="no-print flex items-center gap-4">
+          <div className="no-print flex items-center justify-center gap-4">
             <button onClick={() => window.open('mailto:sales@tecsys.com?subject=Assessment%20Follow-up', '_blank')}
               className="px-6 py-3 bg-white text-[#003B5C] rounded-lg font-semibold hover:bg-[#E8F4F8]">
               Request Consultation
