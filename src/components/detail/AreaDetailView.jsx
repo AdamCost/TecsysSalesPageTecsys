@@ -16,7 +16,6 @@ import CathLabEntryCard from './CathLabEntryCard';
 import PharmacyEntryCard from './PharmacyEntryCard';
 import DeliveryEntryCard from './DeliveryEntryCard';
 import OREntryCard from './OREntryCard';
-import CSCEntryCard from './CSCEntryCard';
 
 export default function AreaDetailView() {
   const { territoryId, subAreaId } = useParams();
@@ -51,7 +50,6 @@ export default function AreaDetailView() {
           {subAreaId === 'cath-lab-ir' && <CathLabEntryCard />}
           {subAreaId === 'hospital-pharmacy' && <PharmacyEntryCard />}
           {territoryId === 'delivery' && <DeliveryEntryCard />}
-          {territoryId === 'csc' && <CSCEntryCard />}
 
           <h2 className="text-xl font-semibold text-[#4a4a4a]">Value Propositions</h2>
           <ValuePropList valueProps={valueProps} />
