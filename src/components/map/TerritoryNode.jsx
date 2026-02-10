@@ -9,25 +9,34 @@ export default function TerritoryNode({ territory }) {
   const navigate = useNavigate();
   const Icon = Icons[territory.icon];
 
+  // Manufacturers and distributors are display-only (no detail pages)
+  const isClickable = territory.id !== 'manufacturers' && territory.id !== 'distributors';
+
+  const handleClick = () => {
+    if (isClickable) {
+      navigate(`/${territory.id}`);
+    }
+  };
+
   return (
     <div
-      onClick={() => navigate(`/${territory.id}`)}
-      className="absolute transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group"
+      onClick={handleClick}
+      className={`absolute transform -translate-x-1/2 -translate-y-1/2 group ${isClickable ? 'cursor-pointer' : 'cursor-default'}`}
       style={{ left: `${territory.position.x}%`, top: `${territory.position.y}%`, pointerEvents: 'auto' }}
     >
       {/* Icon-first design with larger icons */}
       <div className="flex flex-col items-center">
         {/* Main icon circle */}
         <div className="relative">
-          <div className="w-24 h-24 rounded-full bg-white shadow-lg border-3 border-slate-200 flex items-center justify-center transition-all duration-200 group-hover:shadow-xl group-hover:border-[#003B5C] group-hover:scale-110">
-            {Icon && <Icon size={48} className="text-[#4a4a4a] group-hover:text-[#003B5C] transition-colors" />}
+          <div className={`w-24 h-24 rounded-full bg-white shadow-lg border-3 border-slate-200 flex items-center justify-center transition-all duration-200 ${isClickable ? 'group-hover:shadow-xl group-hover:border-[#003B5C] group-hover:scale-110' : ''}`}>
+            {Icon && <Icon size={48} className={`text-[#4a4a4a] transition-colors ${isClickable ? 'group-hover:text-[#003B5C]' : ''}`} />}
           </div>
 
         </div>
 
         {/* Label below icon */}
         <div className="mt-3 text-center">
-          <h3 className="font-bold text-base text-[#4a4a4a] group-hover:text-[#003B5C] transition-colors">
+          <h3 className={`font-bold text-base text-[#4a4a4a] transition-colors ${isClickable ? 'group-hover:text-[#003B5C]' : ''}`}>
             {territory.shortName}
           </h3>
 
