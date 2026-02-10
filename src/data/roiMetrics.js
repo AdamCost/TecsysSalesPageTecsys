@@ -1,0 +1,15 @@
+export const roiMetrics = [
+  { id: 'sc-spend', label: 'Average impact on SC spend', value: '13%', area: 'overall' },
+  { id: 'clinical-labor', label: 'Clinical labor recovery', value: 'Up to 10%', area: 'in-hospital' },
+  { id: 'csc-savings', label: 'CSC supply chain savings', value: '6-12%', area: 'csc' },
+  { id: 'fleet-savings', label: 'Fleet logistics savings', value: '3-7%', area: 'delivery' },
+  { id: 'periop-value', label: 'Perioperative spend value', value: '8-10%', area: 'in-hospital' },
+  { id: 'pharma-shrinkage', label: 'Pharmacy shrinkage savings', value: '6-10%', area: 'pharmacy' },
+  { id: 'generic-savings', label: 'Generic over brand savings', value: '10%+', area: 'pharmacy' },
+  { id: 'pharma-inventory', label: 'Pharma inventory reduction', value: '25-40%', area: 'pharmacy' },
+  { id: 'pharma-shrinkage-2', label: 'Pharma shrinkage', value: '5-8%', area: 'pharmacy' },
+  { id: 'pharma-price', label: 'Pharma price accuracy', value: '5-7%', area: 'pharmacy' },
+  { id: 'pharma-productivity', label: 'Pharma productivity', value: '20-30%', area: 'pharmacy' },
+  { id: 'distributor-fee', label: 'Distributor fee savings', value: '0.05%', area: 'pharmacy' },
+  { id: 'gpo-admin', label: 'GPO admin fee decrease', value: '2-3%', area: 'pharmacy' },
+];
