@@ -9,6 +9,14 @@ import CustomerLogos from './CustomerLogos';
 import CompetitivePanel from './CompetitivePanel';
 import HardwareValueBar from './HardwareValueBar';
 import ORWorkflowDiagram from './ORWorkflowDiagram';
+import CathLabFlowDiagram from '../territory/CathLabFlowDiagram';
+import NursingWorkflowDiagram from './NursingWorkflowDiagram';
+import CSCWorkflowDiagram from './CSCWorkflowDiagram';
+import CathLabEntryCard from './CathLabEntryCard';
+import PharmacyEntryCard from './PharmacyEntryCard';
+import DeliveryEntryCard from './DeliveryEntryCard';
+import OREntryCard from './OREntryCard';
+import CSCEntryCard from './CSCEntryCard';
 
 export default function AreaDetailView() {
   const { territoryId, subAreaId } = useParams();
@@ -32,8 +40,18 @@ export default function AreaDetailView() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-6">
-          {/* OR Workflow Diagram - first for operating-rooms */}
+          {/* Workflow Diagrams for specific areas */}
           {subAreaId === 'operating-rooms' && <ORWorkflowDiagram />}
+          {subAreaId === 'cath-lab-ir' && <CathLabFlowDiagram />}
+          {subAreaId === 'nursing-units' && <NursingWorkflowDiagram />}
+          {territoryId === 'csc' && <CSCWorkflowDiagram />}
+
+          {/* Entry Point Cards to Operations Hubs */}
+          {subAreaId === 'operating-rooms' && <OREntryCard />}
+          {subAreaId === 'cath-lab-ir' && <CathLabEntryCard />}
+          {subAreaId === 'hospital-pharmacy' && <PharmacyEntryCard />}
+          {territoryId === 'delivery' && <DeliveryEntryCard />}
+          {territoryId === 'csc' && <CSCEntryCard />}
 
           <h2 className="text-xl font-semibold text-[#4a4a4a]">Value Propositions</h2>
           <ValuePropList valueProps={valueProps} />

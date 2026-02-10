@@ -24,7 +24,7 @@ export default function HospitalCapabilityIcons() {
               e.stopPropagation();
               navigate(`/in-hospital/${cap.subArea}`);
             }}
-            className="group/cap relative w-7 h-7 bg-slate-100 hover:bg-[#d32f2f] rounded-full flex items-center justify-center cursor-pointer transition-all duration-200 hover:scale-110"
+            className="group/cap relative w-7 h-7 bg-slate-100 hover:bg-[#003B5C] rounded-full flex items-center justify-center cursor-pointer transition-all duration-200 hover:scale-110"
           >
             <Icon size={14} className="text-slate-500 group-hover/cap:text-white transition-colors" />
 

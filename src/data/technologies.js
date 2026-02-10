@@ -5,6 +5,7 @@ export const technologies = {
       type: 'barcode',
       description: 'PAR count scanning',
       icon: 'Smartphone',
+      strategy: 'periodic',
       whyItMatters: 'Nurses spend 30 seconds per scan vs 5 minutes manual counting. Accuracy jumps from 85% to 99%.'
     },
     {
@@ -12,6 +13,7 @@ export const technologies = {
       type: 'rfid',
       description: 'Kanban replenishment',
       icon: 'Radio',
+      strategy: 'periodic',
       whyItMatters: 'Automatic reorder when bins empty. Zero manual intervention. No stockouts.'
     },
     {
@@ -19,6 +21,7 @@ export const technologies = {
       type: 'rfid',
       description: 'Perpetual inventory',
       icon: 'Archive',
+      strategy: 'perpetual',
       whyItMatters: 'Real-time visibility of high-value items. Shrinkage drops 5-8%. No counting.'
     },
   ],
@@ -28,6 +31,7 @@ export const technologies = {
       type: 'touchscreen',
       description: 'Unitary capture',
       icon: 'Monitor',
+      strategy: 'perpetual',
       whyItMatters: 'Every item scanned = automatic charge capture. No missed revenue. No post-case reconciliation.'
     },
     {
@@ -35,6 +39,7 @@ export const technologies = {
       type: 'rfid',
       description: 'Automated tracking',
       icon: 'HardDrive',
+      strategy: 'perpetual',
       whyItMatters: 'High-value implants tracked automatically. Lot/serial captured. Recall-ready in seconds.'
     },
     {
@@ -42,6 +47,7 @@ export const technologies = {
       type: 'integration',
       description: 'Embedded in EMR',
       icon: 'Layers',
+      strategy: 'perpetual',
       whyItMatters: 'Clinicians never leave Epic. Supply data flows to patient record. One workflow.'
     },
   ],
@@ -51,6 +57,7 @@ export const technologies = {
       type: 'touchscreen',
       description: 'Point-of-use capture',
       icon: 'Monitor',
+      strategy: 'perpetual',
       whyItMatters: 'Capture consumption in real-time during procedures. Case costing without clinical burden.'
     },
     {
@@ -58,7 +65,16 @@ export const technologies = {
       type: 'rfid',
       description: 'High-value item tracking',
       icon: 'HardDrive',
+      strategy: 'perpetual',
       whyItMatters: 'Stents, catheters, implants tracked with full lot/serial. Expiry alerts prevent waste.'
+    },
+    {
+      name: 'ESL+',
+      type: 'esl',
+      description: 'Electronic shelf labels',
+      icon: 'Tag',
+      strategy: 'periodic',
+      whyItMatters: 'Dynamic PAR levels. Automatic reorder triggers. Zero paper labels.'
     },
   ],
   'central-store': [
@@ -67,6 +83,7 @@ export const technologies = {
       type: 'mobile',
       description: 'Warehouse operations',
       icon: 'Smartphone',
+      strategy: 'periodic',
       whyItMatters: 'Workers guided through optimal pick paths. 40% faster than paper-based picking.'
     },
     {
@@ -74,7 +91,16 @@ export const technologies = {
       type: 'barcode',
       description: 'Receiving and put-away',
       icon: 'ScanLine',
+      strategy: 'periodic',
       whyItMatters: 'Verify every item at dock. Eliminate receiving errors. DSCSA compliance built-in.'
+    },
+    {
+      name: 'RFID Wand',
+      type: 'rfid',
+      description: 'Inventory counting',
+      icon: 'Wand',
+      strategy: 'periodic',
+      whyItMatters: 'Count entire shelves in seconds. 95% faster than barcode counting.'
     },
   ],
   'hospital-pharmacy': [
@@ -83,6 +109,7 @@ export const technologies = {
       type: 'barcode',
       description: 'Medication verification',
       icon: 'ScanLine',
+      strategy: 'perpetual',
       whyItMatters: 'Five rights verification at every touch. Patient safety with zero workflow disruption.'
     },
     {
@@ -90,14 +117,32 @@ export const technologies = {
       type: 'automation',
       description: 'Automated dispensing',
       icon: 'Bot',
+      strategy: 'perpetual',
       whyItMatters: 'Replenish any ADM from one system. Omnicell, BD, Parata — all unified.'
+    },
+    {
+      name: 'Carousel Integration',
+      type: 'automation',
+      description: 'High-density storage',
+      icon: 'RotateCw',
+      strategy: 'perpetual',
+      whyItMatters: 'Goods-to-pharmacist picking. 65% space reduction. 50% faster dispensing.'
     },
     {
       name: 'RFID',
       type: 'rfid',
       description: 'Controlled substance tracking',
       icon: 'Shield',
+      strategy: 'perpetual',
       whyItMatters: 'Chain of custody for Schedule II-V. Diversion detection. DEA audit-ready.'
+    },
+    {
+      name: 'Automation Robotics',
+      type: 'automation',
+      description: 'Robotic dispensing',
+      icon: 'Bot',
+      strategy: 'perpetual',
+      whyItMatters: 'ScriptPro, Parata integration. 99.9% accuracy. Free pharmacists for clinical work.'
     },
   ],
   'pharmacy-ops': [
@@ -106,6 +151,7 @@ export const technologies = {
       type: 'voice',
       description: 'Hands-free picking',
       icon: 'Mic',
+      strategy: 'periodic',
       whyItMatters: 'Eyes and hands free. 99.9% accuracy. 25% faster than RF scanning.'
     },
     {
@@ -113,6 +159,7 @@ export const technologies = {
       type: 'barcode',
       description: 'Warehouse operations',
       icon: 'ScanLine',
+      strategy: 'periodic',
       whyItMatters: 'NDC verification at every touch. Wrong drug, wrong strength — caught before it ships.'
     },
     {
@@ -120,6 +167,7 @@ export const technologies = {
       type: 'automation',
       description: 'ASRS, VLM, AutoStore',
       icon: 'Bot',
+      strategy: 'perpetual',
       whyItMatters: 'Goods-to-person technology. 5x storage density. 80% labor reduction on picks.'
     },
   ],
@@ -129,6 +177,7 @@ export const technologies = {
       type: 'voice',
       description: 'Case cart assembly',
       icon: 'Mic',
+      strategy: 'periodic',
       whyItMatters: 'Build case carts hands-free. Read preference cards aloud. Zero mis-picks.'
     },
     {
@@ -136,6 +185,7 @@ export const technologies = {
       type: 'barcode',
       description: 'Pick confirmation',
       icon: 'ScanLine',
+      strategy: 'perpetual',
       whyItMatters: 'Every item verified against preference card. No missing supplies in OR.'
     },
   ],
@@ -145,6 +195,7 @@ export const technologies = {
       type: 'automation',
       description: 'Light-directed picking',
       icon: 'Lightbulb',
+      strategy: 'periodic',
       whyItMatters: 'Lights guide picker to exact location. 99.9% accuracy. Training time: 30 minutes.'
     },
     {
@@ -152,6 +203,7 @@ export const technologies = {
       type: 'automation',
       description: 'Vertical lift / automated storage',
       icon: 'Container',
+      strategy: 'perpetual',
       whyItMatters: 'Goods come to picker. 85% floor space reduction. 300% throughput increase.'
     },
   ],

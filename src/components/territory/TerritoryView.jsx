@@ -24,8 +24,8 @@ export default function TerritoryView() {
       {/* Territory header with icon */}
       <div className="mb-8 flex items-center gap-4">
         {TerritoryIcon && (
-          <div className="w-16 h-16 rounded-full bg-[#d32f2f]/10 flex items-center justify-center">
-            <TerritoryIcon size={32} className="text-[#d32f2f]" />
+          <div className="w-16 h-16 rounded-full bg-[#003B5C]/10 flex items-center justify-center">
+            <TerritoryIcon size={32} className="text-[#003B5C]" />
           </div>
         )}
         <div>

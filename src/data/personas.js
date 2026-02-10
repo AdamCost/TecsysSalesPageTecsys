@@ -42,16 +42,6 @@ export const personas = [
     ],
   },
   {
-    id: 'cfo',
-    label: 'CFO',
-    shortLabel: 'CFO',
-    icon: 'DollarSign',
-    coreMessage: 'Exactly how much you\'re saving and earning. Supply chain as revenue enabler.',
-    color: '#F59E0B',
-    primaryAreas: ['financial-impact', 'revenue-recovery', 'cost-avoidance'],
-    subPersonas: [],
-  },
-  {
     id: 'it',
     label: 'IT',
     shortLabel: 'IT',
@@ -63,5 +53,15 @@ export const personas = [
       { id: 'it-cio', title: 'CIO / VP IT', priorityShift: 'Platform consolidation, fewer vendors, strategic alignment' },
       { id: 'it-director', title: 'IT Director', priorityShift: 'Fewer interfaces, API connectivity, EDI support' },
     ],
+  },
+  {
+    id: 'cfo',
+    label: 'CFO',
+    shortLabel: 'CFO',
+    icon: 'DollarSign',
+    coreMessage: 'Exactly how much you\'re saving and earning. Supply chain as revenue enabler.',
+    color: '#F59E0B',
+    primaryAreas: ['financial-impact', 'revenue-recovery', 'cost-avoidance'],
+    subPersonas: [],
   },
 ];

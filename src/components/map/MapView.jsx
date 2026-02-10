@@ -8,14 +8,14 @@ export default function MapView() {
     <div className="relative min-h-[calc(100vh-80px)] bg-gradient-to-br from-slate-50 to-slate-100 pb-24">
       {/* Flow arrows SVG with viewBox for coordinate system */}
       <svg
-        className="absolute inset-0 w-full h-full pointer-events-none"
-        style={{ zIndex: 1 }}
+        className="absolute inset-0 w-full h-full"
+        style={{ zIndex: 5 }}
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
       >
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-            <polygon points="0 0, 10 3.5, 0 7" fill="#d32f2f" fillOpacity="0.7" />
+            <polygon points="0 0, 10 3.5, 0 7" fill="#003B5C" fillOpacity="0.7" />
           </marker>
           <style>
             {`
@@ -41,15 +41,15 @@ export default function MapView() {
         <svg width="40" height="12">
           <defs>
             <marker id="arrowhead-small" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-              <polygon points="0 0, 10 3.5, 0 7" fill="#d32f2f" />
+              <polygon points="0 0, 10 3.5, 0 7" fill="#003B5C" />
             </marker>
           </defs>
-          <line x1="0" y1="6" x2="35" y2="6" stroke="#d32f2f" strokeWidth="2" strokeDasharray="4,2" markerEnd="url(#arrowhead-small)" />
+          <line x1="0" y1="6" x2="35" y2="6" stroke="#003B5C" strokeWidth="2" strokeDasharray="4,2" markerEnd="url(#arrowhead-small)" />
         </svg>
       </div>
 
       {/* Territory Nodes */}
-      <div className="relative" style={{ height: 'calc(100vh - 180px)', minHeight: '500px', zIndex: 2 }}>
+      <div className="relative" style={{ height: 'calc(100vh - 180px)', minHeight: '500px', zIndex: 10, pointerEvents: 'none' }}>
         {territories.map((territory) => (
           <TerritoryNode key={territory.id} territory={territory} />
         ))}
