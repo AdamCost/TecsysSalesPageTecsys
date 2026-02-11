@@ -3,75 +3,187 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
+  ArrowRight,
   Truck,
   MapPin,
-  Navigation,
   Home,
   Package,
   Clock,
-  Users,
   Route,
   CheckCircle,
-  Radio,
-  Smartphone,
-  BarChart3,
+  Layers,
+  Warehouse,
+  ClipboardCheck,
+  Thermometer,
+  Mail,
+  Shirt,
+  UtensilsCrossed,
+  Microscope,
+  Bed,
+  DollarSign,
+  Timer,
+  Fuel,
+  Users,
 } from 'lucide-react';
+import TecsysPositioning from '../shared/TecsysPositioning';
 
 const tabs = [
-  { id: 'fleet', label: 'Fleet Management', icon: Truck },
+  { id: 'overview', label: 'What We Do', icon: Layers },
+  { id: 'staging', label: 'Staging & Loading', icon: Warehouse },
   { id: 'routing', label: 'Route Optimization', icon: Route },
-  { id: 'tracking', label: 'Real-Time Tracking', icon: MapPin },
+  { id: 'ancillary', label: 'Ancillary Services', icon: Mail },
   { id: 'home', label: 'Home Delivery', icon: Home },
-  { id: 'proof', label: 'Proof of Delivery', icon: CheckCircle },
+  { id: 'value', label: 'Value Drivers', icon: DollarSign },
 ];
 
-// Fleet stats
-const fleetStats = [
-  { label: 'Active Vehicles', value: '47', icon: Truck },
-  { label: 'Drivers Today', value: '52', icon: Users },
-  { label: 'Deliveries Today', value: '312', icon: Package },
-  { label: 'On-Time Rate', value: '98.2%', icon: Clock },
+// Staging workflow steps
+const stagingSteps = [
+  {
+    step: 'Wave Planning',
+    icon: ClipboardCheck,
+    desc: 'Group orders by route, priority, and delivery window',
+    detail: 'System creates waves based on cut-off times and route assignments'
+  },
+  {
+    step: 'Pick & Pack',
+    icon: Package,
+    desc: 'Orders picked from warehouse, packed for delivery',
+    detail: 'Barcode verification ensures right products for right destination'
+  },
+  {
+    step: 'Stage by Route',
+    icon: Warehouse,
+    desc: 'Organize shipments in staging lanes by route',
+    detail: 'Visual staging boards show what goes on each truck'
+  },
+  {
+    step: 'Load Verification',
+    icon: CheckCircle,
+    desc: 'Scan-verified loading confirms everything on truck',
+    detail: 'Nothing leaves without verification - catch errors before they roll'
+  },
+  {
+    step: 'Dispatch',
+    icon: Truck,
+    desc: 'Driver gets optimized route on mobile device',
+    detail: 'Turn-by-turn with time windows and special instructions'
+  },
 ];
 
-// Route optimization features
-const routeFeatures = [
-  { name: 'Multi-Stop Optimization', desc: 'Minimize miles, maximize deliveries per route' },
-  { name: 'Time Window Compliance', desc: 'Meet delivery windows for each stop' },
-  { name: 'Load Balancing', desc: 'Distribute workload across drivers' },
-  { name: 'Dynamic Rerouting', desc: 'Adjust for traffic, emergencies, add-ons' },
-  { name: 'Fuel Optimization', desc: 'Reduce empty miles and fuel consumption' },
-  { name: 'Capacity Planning', desc: 'Right-size vehicle to load requirements' },
+// Ancillary services - the "everything else"
+const ancillaryServices = [
+  {
+    name: 'Interoffice Mail',
+    icon: Mail,
+    desc: 'Campus mail, documents, specimens between facilities',
+    why: 'Often 20-30% of fleet activity - track it or lose it'
+  },
+  {
+    name: 'Linen & Laundry',
+    icon: Shirt,
+    desc: 'Clean linen delivery, soiled pickup schedules',
+    why: 'Coordinate with EVS - right linen at right time'
+  },
+  {
+    name: 'Food Service',
+    icon: UtensilsCrossed,
+    desc: 'Cafeteria supplies, patient meal support',
+    why: 'Temperature-sensitive, time-critical deliveries'
+  },
+  {
+    name: 'Lab Specimens',
+    icon: Microscope,
+    desc: 'STAT specimens, routine lab pickups',
+    why: 'Chain of custody, temperature monitoring, priority routing'
+  },
+  {
+    name: 'Equipment Transport',
+    icon: Bed,
+    desc: 'Beds, pumps, wheelchairs between facilities',
+    why: 'Know where equipment is, reduce rental costs'
+  },
+  {
+    name: 'Biomed & IT',
+    icon: Package,
+    desc: 'Device repairs, IT equipment moves',
+    why: 'Track high-value assets in transit'
+  },
+  {
+    name: 'Home Health Supplies',
+    icon: Home,
+    desc: 'Wound care, ostomy, diabetic supplies for home patients',
+    why: 'Growing homecare population needs reliable supply delivery'
+  },
 ];
 
-// Tracking capabilities
-const trackingItems = [
-  { type: 'Medical Supplies', icon: Package, status: 'In Transit', count: 156 },
-  { type: 'Pharmacy', icon: Package, status: 'In Transit', count: 43 },
-  { type: 'Lab Samples', icon: Package, status: 'Priority', count: 28 },
-  { type: 'Equipment', icon: Package, status: 'Scheduled', count: 12 },
-  { type: 'Mail/Documents', icon: Package, status: 'In Transit', count: 89 },
-  { type: 'DME', icon: Package, status: 'In Transit', count: 34 },
+// Home delivery programs
+const homePrograms = [
+  {
+    name: 'Hospital at Home',
+    desc: 'Full care kits for acute care at home programs',
+    value: 'Reduce readmissions, extend hospital capacity without beds'
+  },
+  {
+    name: 'DME Delivery',
+    desc: 'Walkers, oxygen, hospital beds to patient homes',
+    value: 'Faster discharge when equipment arrives same-day'
+  },
+  {
+    name: 'Pharmacy to Home',
+    desc: 'Discharge prescriptions, specialty meds, refills',
+    value: 'Medication adherence, reduced ER visits'
+  },
+  {
+    name: 'Infusion Supplies',
+    desc: 'Home infusion therapy supplies and equipment',
+    value: 'Outpatient infusion saves $1000s per treatment'
+  },
 ];
 
-// Home delivery services
-const homeServices = [
-  { service: 'Hospital at Home', desc: 'Full care kits for home-based treatment', volume: '45/day' },
-  { service: 'DME Delivery', desc: 'Durable medical equipment to patients', volume: '28/day' },
-  { service: 'Pharmacy to Home', desc: 'Prescription delivery for discharged patients', volume: '67/day' },
-  { service: 'Infusion Supplies', desc: 'Home infusion therapy supplies', volume: '23/day' },
-];
-
-// Proof of delivery methods
-const podMethods = [
-  { method: 'Electronic Signature', desc: 'Capture recipient signature on mobile device' },
-  { method: 'Photo Confirmation', desc: 'Photo of delivered items at location' },
-  { method: 'GPS Timestamp', desc: 'Location and time verification' },
-  { method: 'Barcode Verification', desc: 'Scan items at delivery point' },
+// Value drivers with real outcomes
+const valueDrivers = [
+  {
+    metric: '3-7%',
+    label: 'Fleet Cost Reduction',
+    icon: DollarSign,
+    how: 'Route optimization, load consolidation, reduced empty miles'
+  },
+  {
+    metric: '25%',
+    label: 'Fewer Miles Driven',
+    icon: Fuel,
+    how: 'Multi-stop optimization eliminates redundant trips'
+  },
+  {
+    metric: '15-20%',
+    label: 'Driver Productivity',
+    icon: Users,
+    how: 'More stops per route, less windshield time'
+  },
+  {
+    metric: '98%+',
+    label: 'On-Time Delivery',
+    icon: Timer,
+    how: 'Time window compliance with dynamic rerouting'
+  },
+  {
+    metric: '100%',
+    label: 'POD Capture',
+    icon: CheckCircle,
+    how: 'Electronic signature, photo, GPS timestamp on every delivery'
+  },
+  {
+    metric: '↓ 50%',
+    label: 'Delivery Complaints',
+    icon: MapPin,
+    how: 'Visibility eliminates "where is my stuff?" calls'
+  },
 ];
 
 export default function DeliveryOperationsHub() {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState('fleet');
+  const [activeTab, setActiveTab] = useState('overview');
+  const [activeStep, setActiveStep] = useState(null);
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -90,12 +202,9 @@ export default function DeliveryOperationsHub() {
                 <Truck size={22} className="text-white" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-[#003B5C]">Delivery Operations Hub</h1>
-                <p className="text-sm text-slate-500">Fleet & Transportation Management</p>
+                <h1 className="text-xl font-bold text-[#003B5C]">Delivery & Fleet Operations</h1>
+                <p className="text-sm text-slate-500">Staging, Shipping & Transportation Management</p>
               </div>
-            </div>
-            <div className="bg-amber-50 text-amber-700 px-3 py-1.5 rounded-lg text-sm font-medium">
-              3-7% Fleet Savings
             </div>
           </div>
         </div>
@@ -125,64 +234,120 @@ export default function DeliveryOperationsHub() {
 
       <div className="max-w-7xl mx-auto px-4 py-6">
         <AnimatePresence mode="wait">
-          {activeTab === 'fleet' && (
+          {/* Overview Tab */}
+          {activeTab === 'overview' && (
             <motion.div
-              key="fleet"
+              key="overview"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              className="space-y-6"
+            >
+              <TecsysPositioning areaId="delivery" />
+
+              <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                <h3 className="font-semibold text-[#003B5C] mb-4">More Than Medical Supplies</h3>
+                <p className="text-slate-600 mb-4">
+                  Your fleet moves everything - mail, linen, food, specimens, equipment.
+                  Most systems only track medical supplies. We track it all.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {['Medical Supplies', 'Pharmacy', 'Mail', 'Linen', 'Food', 'Lab Specimens', 'Equipment', 'DME'].map((item) => (
+                    <span key={item} className="px-3 py-1.5 bg-amber-50 text-amber-700 rounded-full text-sm font-medium">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          )}
+
+          {/* Staging Tab */}
+          {activeTab === 'staging' && (
+            <motion.div
+              key="staging"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               className="space-y-6"
             >
               <div className="bg-gradient-to-r from-[#F59E0B] to-[#d97706] rounded-xl p-6 text-white">
-                <h3 className="text-lg font-bold mb-2">Manage Your Entire Fleet</h3>
+                <h3 className="text-lg font-bold mb-2 flex items-center gap-2">
+                  <Warehouse size={20} />
+                  From Warehouse to Truck - Nothing Falls Through
+                </h3>
                 <p className="text-amber-100">
-                  Drivers, vehicles, schedules, routes - all in one system.
-                  From CSC to hospital to clinic to patient home.
+                  Staging and loading is where errors happen. Scan-verified workflows
+                  ensure the right products get on the right truck for the right route.
                 </p>
               </div>
 
-              <div className="grid grid-cols-4 gap-4">
-                {fleetStats.map((stat) => {
-                  const StatIcon = stat.icon;
-                  return (
-                    <div key={stat.label} className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 text-center">
-                      <StatIcon size={24} className="text-[#F59E0B] mx-auto mb-2" />
-                      <p className="text-2xl font-bold text-[#003B5C]">{stat.value}</p>
-                      <p className="text-sm text-slate-500">{stat.label}</p>
-                    </div>
-                  );
-                })}
-              </div>
-
+              {/* Workflow Steps */}
               <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-                <h4 className="font-semibold text-[#003B5C] mb-4">Fleet Workflow</h4>
-                <div className="flex items-center justify-between">
-                  {[
-                    { step: 'Schedule', icon: Clock, desc: 'Plan delivery windows' },
-                    { step: 'Dispatch', icon: Radio, desc: 'Assign drivers & vehicles' },
-                    { step: 'Route', icon: Route, desc: 'Optimize multi-stop routes' },
-                    { step: 'Deliver', icon: Truck, desc: 'Execute deliveries' },
-                    { step: 'Confirm', icon: CheckCircle, desc: 'Capture proof of delivery' },
-                  ].map((item, i) => {
+                <h4 className="font-semibold text-[#003B5C] mb-6">Staging Workflow</h4>
+                <div className="flex items-start justify-between">
+                  {stagingSteps.map((item, i) => {
                     const StepIcon = item.icon;
+                    const isActive = activeStep === i;
                     return (
-                      <div key={item.step} className="flex items-center">
-                        <div className="text-center">
-                          <div className="w-14 h-14 rounded-full bg-amber-100 flex items-center justify-center mx-auto mb-2 group hover:bg-[#F59E0B] transition-colors cursor-default">
-                            <StepIcon size={24} className="text-[#F59E0B] group-hover:text-white transition-colors" />
+                      <div key={item.step} className="flex items-center flex-1">
+                        <button
+                          onClick={() => setActiveStep(isActive ? null : i)}
+                          className="text-center flex-1 group"
+                        >
+                          <div className={`w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-2 transition-all ${
+                            isActive
+                              ? 'bg-[#F59E0B] ring-4 ring-amber-200'
+                              : 'bg-amber-100 group-hover:bg-amber-200'
+                          }`}>
+                            <StepIcon size={24} className={isActive ? 'text-white' : 'text-[#F59E0B]'} />
                           </div>
                           <p className="text-sm font-medium text-slate-700">{item.step}</p>
-                          <p className="text-xs text-slate-500 mt-0.5 max-w-[100px]">{item.desc}</p>
-                        </div>
-                        {i < 4 && <div className="w-8 h-px bg-slate-300 mx-2" />}
+                          <p className="text-xs text-slate-500 mt-0.5 max-w-[120px] mx-auto">{item.desc}</p>
+                        </button>
+                        {i < stagingSteps.length - 1 && (
+                          <ArrowRight size={20} className="text-slate-300 mx-1 flex-shrink-0" />
+                        )}
                       </div>
                     );
                   })}
                 </div>
+
+                {/* Expanded detail */}
+                <AnimatePresence>
+                  {activeStep !== null && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      className="mt-6 pt-6 border-t border-slate-200"
+                    >
+                      <div className="bg-amber-50 rounded-lg p-4">
+                        <p className="font-medium text-[#003B5C] mb-1">{stagingSteps[activeStep].step}</p>
+                        <p className="text-sm text-slate-600">{stagingSteps[activeStep].detail}</p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              <div className="grid grid-cols-3 gap-4">
+                {[
+                  { label: 'Load Accuracy', value: '99.9%', desc: 'Scan verification catches errors' },
+                  { label: 'Staging Time', value: '↓ 30%', desc: 'Visual lanes, wave planning' },
+                  { label: 'Truck Utilization', value: '↑ 20%', desc: 'Better load consolidation' },
+                ].map((stat) => (
+                  <div key={stat.label} className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 text-center">
+                    <p className="text-2xl font-bold text-[#F59E0B]">{stat.value}</p>
+                    <p className="text-sm font-medium text-slate-700">{stat.label}</p>
+                    <p className="text-xs text-slate-500 mt-1">{stat.desc}</p>
+                  </div>
+                ))}
               </div>
             </motion.div>
           )}
 
+          {/* Routing Tab */}
           {activeTab === 'routing' && (
             <motion.div
               key="routing"
@@ -192,74 +357,39 @@ export default function DeliveryOperationsHub() {
               className="space-y-6"
             >
               <div className="bg-gradient-to-r from-[#003B5C] to-[#0077B6] rounded-xl p-6 text-white">
-                <h3 className="text-lg font-bold mb-2">Intelligent Route Optimization</h3>
+                <h3 className="text-lg font-bold mb-2 flex items-center gap-2">
+                  <Route size={20} />
+                  Fewer Miles, More Deliveries
+                </h3>
                 <p className="text-blue-100">
-                  Minimize miles, maximize efficiency. Multi-stop optimization with
-                  time windows, capacity constraints, and real-time adjustments.
+                  Multi-stop optimization considers time windows, vehicle capacity,
+                  driver hours, and traffic patterns. Dynamic rerouting handles the unexpected.
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-                {routeFeatures.map((feature, index) => (
-                  <motion.div
-                    key={feature.name}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.05 }}
-                    className="bg-white rounded-xl shadow-sm border border-slate-200 p-4"
-                  >
-                    <div className="flex items-center gap-3 mb-2">
-                      <Navigation size={20} className="text-[#003B5C]" />
-                      <p className="font-semibold text-[#003B5C]">{feature.name}</p>
-                    </div>
-                    <p className="text-sm text-slate-600">{feature.desc}</p>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-
-          {activeTab === 'tracking' && (
-            <motion.div
-              key="tracking"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="space-y-6"
-            >
-              <div className="bg-gradient-to-r from-[#2D9C4A] to-[#1e7a35] rounded-xl p-6 text-white">
-                <h3 className="text-lg font-bold mb-2">Track Everything That Moves</h3>
-                <p className="text-green-100">
-                  Not just medical supplies. Mail, equipment, lab samples, laundry, food.
-                  If your fleet carries it, Tecsys tracks it.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-                {trackingItems.map((item, index) => {
-                  const ItemIcon = item.icon;
+              <div className="grid grid-cols-2 gap-4">
+                {[
+                  { name: 'Multi-Stop Optimization', desc: 'Sequence stops to minimize total miles while meeting time windows', icon: Route },
+                  { name: 'Time Window Compliance', desc: 'Respect delivery windows - clinics open 8-5, OR needs by 6am', icon: Clock },
+                  { name: 'Load Balancing', desc: 'Distribute stops evenly across drivers and vehicles', icon: Users },
+                  { name: 'Dynamic Rerouting', desc: 'Traffic, emergencies, add-on stops - system adjusts in real-time', icon: MapPin },
+                ].map((feature, index) => {
+                  const FeatureIcon = feature.icon;
                   return (
                     <motion.div
-                      key={item.type}
+                      key={feature.name}
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.05 }}
                       className="bg-white rounded-xl shadow-sm border border-slate-200 p-4"
                     >
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-2">
-                          <ItemIcon size={18} className="text-[#2D9C4A]" />
-                          <p className="font-semibold text-[#003B5C]">{item.type}</p>
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="w-10 h-10 rounded-lg bg-[#003B5C]/10 flex items-center justify-center">
+                          <FeatureIcon size={20} className="text-[#003B5C]" />
                         </div>
-                        <span className="text-lg font-bold text-[#2D9C4A]">{item.count}</span>
+                        <p className="font-semibold text-[#003B5C]">{feature.name}</p>
                       </div>
-                      <span className={`text-xs px-2 py-1 rounded-full ${
-                        item.status === 'Priority' ? 'bg-red-100 text-red-700' :
-                        item.status === 'In Transit' ? 'bg-green-100 text-green-700' :
-                        'bg-slate-100 text-slate-600'
-                      }`}>
-                        {item.status}
-                      </span>
+                      <p className="text-sm text-slate-600">{feature.desc}</p>
                     </motion.div>
                   );
                 })}
@@ -267,6 +397,60 @@ export default function DeliveryOperationsHub() {
             </motion.div>
           )}
 
+          {/* Ancillary Services Tab */}
+          {activeTab === 'ancillary' && (
+            <motion.div
+              key="ancillary"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              className="space-y-6"
+            >
+              <div className="bg-gradient-to-r from-[#6366F1] to-[#4f46e5] rounded-xl p-6 text-white">
+                <h3 className="text-lg font-bold mb-2 flex items-center gap-2">
+                  <Mail size={20} />
+                  Track Everything Your Fleet Moves
+                </h3>
+                <p className="text-indigo-100">
+                  Medical supplies are only part of the picture. Mail, linen, food, specimens,
+                  equipment - if your fleet carries it, you should track it.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+                {ancillaryServices.map((service, index) => {
+                  const ServiceIcon = service.icon;
+                  return (
+                    <motion.div
+                      key={service.name}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.05 }}
+                      className="bg-white rounded-xl shadow-sm border border-slate-200 p-4"
+                    >
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="w-10 h-10 rounded-lg bg-indigo-100 flex items-center justify-center">
+                          <ServiceIcon size={20} className="text-[#6366F1]" />
+                        </div>
+                        <p className="font-semibold text-[#003B5C]">{service.name}</p>
+                      </div>
+                      <p className="text-sm text-slate-600 mb-2">{service.desc}</p>
+                      <p className="text-xs text-indigo-600 font-medium">{service.why}</p>
+                    </motion.div>
+                  );
+                })}
+              </div>
+
+              <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-4">
+                <p className="text-sm text-indigo-800">
+                  <span className="font-semibold">Why it matters:</span> Ancillary services often represent
+                  20-40% of fleet activity but are invisible in most systems. You can't optimize what you can't see.
+                </p>
+              </div>
+            </motion.div>
+          )}
+
+          {/* Home Delivery Tab */}
           {activeTab === 'home' && (
             <motion.div
               key="home"
@@ -276,65 +460,100 @@ export default function DeliveryOperationsHub() {
               className="space-y-6"
             >
               <div className="bg-gradient-to-r from-[#7C3AED] to-[#5b21b6] rounded-xl p-6 text-white">
-                <h3 className="text-lg font-bold mb-2">Hospital at Home & Patient Delivery</h3>
+                <h3 className="text-lg font-bold mb-2 flex items-center gap-2">
+                  <Home size={20} />
+                  Extend Care Beyond Hospital Walls
+                </h3>
                 <p className="text-purple-100">
-                  Extend care beyond hospital walls. DME, pharmacy, infusion supplies,
-                  and full care kits delivered to patient homes.
+                  Hospital at Home, DME, pharmacy, infusion - patient delivery is a growth area.
+                  Same fleet, same system, new destinations.
                 </p>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-                {homeServices.map((service, index) => (
+                {homePrograms.map((program, index) => (
                   <motion.div
-                    key={service.service}
+                    key={program.name}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.05 }}
                     className="bg-white rounded-xl shadow-sm border border-slate-200 p-4"
                   >
-                    <div className="flex items-center justify-between mb-2">
-                      <p className="font-semibold text-[#003B5C]">{service.service}</p>
-                      <span className="text-sm font-bold text-[#7C3AED]">{service.volume}</span>
+                    <p className="font-semibold text-[#003B5C] mb-1">{program.name}</p>
+                    <p className="text-sm text-slate-600 mb-3">{program.desc}</p>
+                    <div className="bg-purple-50 rounded-lg p-2">
+                      <p className="text-xs text-purple-700 font-medium">{program.value}</p>
                     </div>
-                    <p className="text-sm text-slate-600">{service.desc}</p>
                   </motion.div>
                 ))}
+              </div>
+
+              <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+                <h4 className="font-semibold text-[#003B5C] mb-3">Home Delivery Requirements</h4>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    'Patient address verification',
+                    'Delivery window scheduling',
+                    'Cold chain monitoring',
+                    'Signature capture',
+                    'Photo confirmation',
+                    'Special instructions',
+                    'Caregiver notification',
+                  ].map((req) => (
+                    <span key={req} className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 rounded-full text-sm text-slate-700">
+                      <CheckCircle size={14} className="text-[#2D9C4A]" />
+                      {req}
+                    </span>
+                  ))}
+                </div>
               </div>
             </motion.div>
           )}
 
-          {activeTab === 'proof' && (
+          {/* Value Drivers Tab */}
+          {activeTab === 'value' && (
             <motion.div
-              key="proof"
+              key="value"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               className="space-y-6"
             >
-              <div className="bg-gradient-to-r from-[#003B5C] to-[#003B5C] rounded-xl p-6 text-white">
-                <h3 className="text-lg font-bold mb-2">Complete Proof of Delivery</h3>
-                <p className="text-blue-100">
-                  Signature, photo, GPS, barcode scan. Know exactly what was delivered,
-                  when, where, and to whom.
+              <div className="bg-gradient-to-r from-[#2D9C4A] to-[#1e7a35] rounded-xl p-6 text-white">
+                <h3 className="text-lg font-bold mb-2 flex items-center gap-2">
+                  <DollarSign size={20} />
+                  Where the Value Comes From
+                </h3>
+                <p className="text-green-100">
+                  Fleet optimization delivers 3-7% savings on transportation costs.
+                  Here's how that breaks down.
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                {podMethods.map((method, index) => (
-                  <motion.div
-                    key={method.method}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.05 }}
-                    className="bg-white rounded-xl shadow-sm border border-slate-200 p-4"
-                  >
-                    <div className="flex items-center gap-3 mb-2">
-                      <CheckCircle size={20} className="text-[#2D9C4A]" />
-                      <p className="font-semibold text-[#003B5C]">{method.method}</p>
-                    </div>
-                    <p className="text-sm text-slate-600">{method.desc}</p>
-                  </motion.div>
-                ))}
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+                {valueDrivers.map((driver, index) => {
+                  const DriverIcon = driver.icon;
+                  return (
+                    <motion.div
+                      key={driver.label}
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: index * 0.05 }}
+                      className="bg-white rounded-xl shadow-sm border border-slate-200 p-4"
+                    >
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
+                          <DriverIcon size={20} className="text-[#2D9C4A]" />
+                        </div>
+                        <div>
+                          <p className="text-2xl font-bold text-[#2D9C4A]">{driver.metric}</p>
+                          <p className="text-sm font-medium text-slate-700">{driver.label}</p>
+                        </div>
+                      </div>
+                      <p className="text-xs text-slate-500">{driver.how}</p>
+                    </motion.div>
+                  );
+                })}
               </div>
             </motion.div>
           )}

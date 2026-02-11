@@ -29,8 +29,10 @@ import {
   Clock,
   ShoppingCart,
 } from 'lucide-react';
+import TecsysPositioning from '../shared/TecsysPositioning';
 
 const tabs = [
+  { id: 'overview', label: 'What We Do', icon: Layers },
   { id: 'automation', label: 'Warehouse Automation', icon: Bot },
   { id: 'pharmacy', label: 'Centralized Pharmacy', icon: Pill },
   { id: '340b', label: '340B & Compliance', icon: Shield },
@@ -121,7 +123,7 @@ const valueMetrics = [
 
 export default function CSCOperationsHub() {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState('automation');
+  const [activeTab, setActiveTab] = useState('overview');
   const [selectedMaturity, setSelectedMaturity] = useState(3);
 
   return (
@@ -179,6 +181,33 @@ export default function CSCOperationsHub() {
 
       <div className="max-w-7xl mx-auto px-4 py-6">
         <AnimatePresence mode="wait">
+          {/* Overview Tab */}
+          {activeTab === 'overview' && (
+            <motion.div
+              key="overview"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              className="space-y-6"
+            >
+              <TecsysPositioning areaId="csc" />
+
+              <div className="grid grid-cols-3 gap-4">
+                {[
+                  { label: 'Market Share', value: '80%', desc: 'In health system CSCs' },
+                  { label: 'Supply Savings', value: '6-12%', desc: 'On managed items' },
+                  { label: 'Inventory Reduction', value: '25-40%', desc: 'Centralized vs distributed' },
+                ].map((stat) => (
+                  <div key={stat.label} className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 text-center">
+                    <p className="text-2xl font-bold text-[#003B5C]">{stat.value}</p>
+                    <p className="text-sm font-medium text-slate-700">{stat.label}</p>
+                    <p className="text-xs text-slate-500 mt-1">{stat.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          )}
+
           {/* Automation Tab */}
           {activeTab === 'automation' && (
             <motion.div
@@ -188,6 +217,17 @@ export default function CSCOperationsHub() {
               exit={{ opacity: 0, y: -20 }}
               className="space-y-6"
             >
+              <div className="bg-gradient-to-r from-[#003B5C] to-[#0077B6] rounded-xl p-6 text-white">
+                <h3 className="text-lg font-bold mb-2 flex items-center gap-2">
+                  <Bot size={20} />
+                  One WMS That Grows With You
+                </h3>
+                <p className="text-blue-100">
+                  Start with basic pallet operations. Add automation as volumes grow.
+                  Same system, same training, same integration - from manual to fully automated.
+                </p>
+              </div>
+
               {/* Zones Grid */}
               <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
                 {automationZones.map((zone, index) => {
