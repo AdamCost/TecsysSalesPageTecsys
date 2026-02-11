@@ -1,7 +1,8 @@
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ClipboardCheck, RotateCcw, Home, Share2, FileText, ChevronRight } from 'lucide-react';
+import { usePersona } from '../../context/PersonaContext';
 import QuestionStep from './QuestionStep';
 import MaturityHeatmap from './MaturityHeatmap';
 import GuidedResultsPanel from './GuidedResultsPanel';
@@ -26,11 +27,12 @@ import { calculateAreaScores as legacyCalculateAreaScores } from '../../data/ass
 export default function AssessmentTool() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
+  const { activePersona, personaId } = usePersona();
 
   // State
   const showResults = searchParams.get('results') === 'true';
   const assessmentType = searchParams.get('type') || null;
-  const assessmentPersona = searchParams.get('persona') || null;
+  const assessmentPersona = searchParams.get('persona') || personaId;
   const [currentStep, setCurrentStep] = useState(0);
   const [activeResultTab, setActiveResultTab] = useState('overview');
   const [answers, setAnswers] = useState(() => {
@@ -44,6 +46,14 @@ export default function AssessmentTool() {
     }
     return {};
   });
+
+  // Sync assessmentPersona with personaId when it changes
+  useEffect(() => {
+    if (assessmentType && !showResults && assessmentPersona !== personaId) {
+      const params = { type: assessmentType, persona: personaId };
+      setSearchParams(params);
+    }
+  }, [personaId, assessmentType, assessmentPersona, showResults, setSearchParams]);
 
   // Get questions for current assessment type and persona
   const questions = useMemo(() => {
@@ -185,7 +195,7 @@ export default function AssessmentTool() {
             </div>
             <div className="flex gap-3 flex-wrap">
               <button
-                onClick={() => navigate(`/assessment/report?type=${assessmentType}&answers=${searchParams.get('answers')}`)}
+                onClick={() => navigate(`/assessment/report?type=${assessmentType}&answers=${searchParams.get('answers')}${assessmentPersona ? `&persona=${assessmentPersona}` : ''}`)}
                 className="flex items-center gap-2 px-4 py-2 bg-[#003B5C] text-white rounded-lg hover:bg-[#002d47] transition-colors"
               >
                 <FileText className="w-4 h-4" />
@@ -248,9 +258,9 @@ export default function AssessmentTool() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
             >
-              <MaturityHeatmap scores={areaScores} overallScore={overallScore} />
+              <MaturityHeatmap scores={areaScores} overallScore={overallScore} persona={assessmentPersona} relevantCategories={relevantCategories} />
               <div className="mt-8">
-                <GuidedResultsPanel scores={areaScores} overallScore={overallScore} />
+                <GuidedResultsPanel scores={areaScores} overallScore={overallScore} persona={assessmentPersona} />
               </div>
             </motion.div>
           )}
@@ -270,6 +280,7 @@ export default function AssessmentTool() {
                 <RadarChart
                   scores={categoryScores}
                   onCategoryClick={handleCategoryClick}
+                  categories={relevantCategories}
                 />
               </div>
               <div className="space-y-4">
@@ -346,7 +357,7 @@ export default function AssessmentTool() {
               exit={{ opacity: 0, y: -10 }}
               className="max-w-2xl mx-auto"
             >
-              <LeadingExamplesPanel categoryScores={categoryScores} />
+              <LeadingExamplesPanel categoryScores={categoryScores} categories={relevantCategories} />
             </motion.div>
           )}
         </AnimatePresence>
@@ -376,6 +387,13 @@ export default function AssessmentTool() {
         <p className="text-slate-600 mt-2">
           {assessmentTypes[assessmentType]?.description}
         </p>
+        {activePersona && (
+          <div className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-[#E8F4F8] rounded-lg">
+            <span className="text-sm text-[#003B5C]">
+              Tailored for: <span className="font-semibold">{activePersona.name}</span>
+            </span>
+          </div>
+        )}
       </motion.div>
 
       {/* Section progress */}

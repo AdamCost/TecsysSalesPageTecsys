@@ -1,14 +1,32 @@
+import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { Map, Zap, Layers, ArrowRight, Sparkles } from 'lucide-react';
 import RecommendationCard from './RecommendationCard';
 import { encodeScores, getPriorityAreas, getQuickWins, territoryROI } from '../../data/assessmentRouting';
 import { getMaturityLevel } from '../../data/assessment';
+import { personaCategoryMap } from '../../data/assessmentQuestions';
 
-export default function GuidedResultsPanel({ scores, overallScore }) {
+export default function GuidedResultsPanel({ scores, overallScore, persona }) {
   const navigate = useNavigate();
-  const priorityAreas = getPriorityAreas(scores, 3);
-  const quickWins = getQuickWins(scores);
+
+  // Filter scores based on persona's relevant areas
+  const filteredScores = useMemo(() => {
+    if (persona && personaCategoryMap[persona]) {
+      const relevantAreas = personaCategoryMap[persona];
+      const filtered = {};
+      Object.entries(scores).forEach(([area, score]) => {
+        if (relevantAreas.includes(area)) {
+          filtered[area] = score;
+        }
+      });
+      return filtered;
+    }
+    return scores;
+  }, [scores, persona]);
+
+  const priorityAreas = getPriorityAreas(filteredScores, 3);
+  const quickWins = getQuickWins(filteredScores);
   const overallMaturity = getMaturityLevel(overallScore);
 
   // Navigate to territory with assessment context
@@ -23,13 +41,17 @@ export default function GuidedResultsPanel({ scores, overallScore }) {
     navigate(`/?assessment=${encoded}`);
   };
 
-  // Cross-cutting recommendations
-  const crossCutting = ['integration', 'analytics', 'consolidation']
-    .filter(area => scores[area] && scores[area] < 3)
+  // Cross-cutting recommendations - filter by persona if set
+  const crossCuttingAreas = persona && personaCategoryMap[persona]
+    ? ['integration', 'analytics', 'consolidation'].filter(area => personaCategoryMap[persona].includes(area))
+    : ['integration', 'analytics', 'consolidation'];
+
+  const crossCutting = crossCuttingAreas
+    .filter(area => filteredScores[area] && filteredScores[area] < 3)
     .map(area => ({
       area,
-      score: scores[area],
-      gap: 5 - scores[area],
+      score: filteredScores[area],
+      gap: 5 - filteredScores[area],
     }));
 
   return (
@@ -177,7 +199,7 @@ export default function GuidedResultsPanel({ scores, overallScore }) {
         <h3 className="font-semibold text-slate-800 mb-4">Full Maturity Summary</h3>
 
         <div className="space-y-3">
-          {Object.entries(scores).map(([area, score]) => {
+          {Object.entries(filteredScores).map(([area, score]) => {
             const maturity = getMaturityLevel(score);
             const roi = territoryROI[area]?.primary;
             const isCrosscut = ['integration', 'analytics', 'consolidation'].includes(area);

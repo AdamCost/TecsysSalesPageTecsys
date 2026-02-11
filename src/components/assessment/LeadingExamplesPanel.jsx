@@ -7,10 +7,13 @@ import {
 import { questionCategories } from '../../data/assessmentQuestions';
 import { getBestPracticesForCategory, bestPractices } from '../../data/bestPractices';
 
-export default function LeadingExamplesPanel({ categoryScores, selectedCategory = null }) {
+export default function LeadingExamplesPanel({ categoryScores, selectedCategory = null, categories: propCategories }) {
   const [expandedCategory, setExpandedCategory] = useState(selectedCategory);
 
-  const categories = questionCategories.map(cat => ({
+  // Use provided categories or default to all
+  const baseCategories = propCategories || questionCategories;
+
+  const categories = baseCategories.map(cat => ({
     ...cat,
     score: categoryScores[cat.id] || 0,
     gap: 5 - (categoryScores[cat.id] || 0),

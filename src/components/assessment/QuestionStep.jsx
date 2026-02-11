@@ -46,7 +46,7 @@ export default function QuestionStep({
       </h2>
 
       {/* Options */}
-      <div className="space-y-3 mb-8">
+      <div className="space-y-3 mb-6">
         {question.options.map((option, index) => (
           <button
             key={index}
@@ -81,6 +81,23 @@ export default function QuestionStep({
           </button>
         ))}
       </div>
+
+      {/* Tecsys Value Hook - shown after answering */}
+      {selectedAnswer !== undefined && question.tecsysValueHook && (
+        <motion.div
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: 'auto' }}
+          transition={{ duration: 0.3 }}
+          className="mb-8 p-4 bg-[#E8F4F8] rounded-lg border-l-4 border-[#0077B6]"
+        >
+          <p className="text-sm font-semibold text-[#003B5C] mb-2">
+            💡 Tecsys Value Hook
+          </p>
+          <p className="text-sm text-[#1A1A2E] leading-relaxed">
+            {question.tecsysValueHook}
+          </p>
+        </motion.div>
+      )}
 
       {/* Navigation */}
       <div className="flex justify-between">

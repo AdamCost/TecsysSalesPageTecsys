@@ -1,16 +1,23 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   FileText, Download, ArrowLeft, Target, TrendingUp, DollarSign,
   CheckCircle2, AlertTriangle, Zap, Building2, Warehouse, Truck,
-  Plug, BarChart3, Layers, Printer, Share2, Award, Star
+  Plug, BarChart3, Layers, Printer, Share2, Award, Star, ChevronDown, ChevronUp
 } from 'lucide-react';
-import { calculateAreaScores, calculateOverallScore, getMaturityLevel, maturityLevels } from '../../data/assessment';
+import { calculateAreaScores, calculateOverallScore as calculateLegacyOverallScore, getMaturityLevel, maturityLevels } from '../../data/assessment';
 import { territoryROI, maturityRecommendations, getPriorityAreas, getQuickWins } from '../../data/assessmentRouting';
 import { valuePropositions } from '../../data/valuePropositions';
 import { roiMetrics } from '../../data/roiMetrics';
-import { questionCategories, calculateCategoryScore } from '../../data/assessmentQuestions';
+import {
+  questionCategories,
+  calculateCategoryScore,
+  getCategoriesForPersona,
+  personaCategoryMap,
+  calculateOverallScore,
+  assessmentQuestions
+} from '../../data/assessmentQuestions';
 import { getBestPracticesForCategory, getRecommendedRoadmap } from '../../data/bestPractices';
 import { RadarChartCompact } from './RadarChart';
 import { RoadmapTimeline } from './MaturityRoadmap';
@@ -55,6 +62,23 @@ export default function AssessmentReport() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const assessmentType = searchParams.get('type') || 'standard';
+  const assessmentPersona = searchParams.get('persona') || null;
+
+  // Get relevant categories for this persona
+  const relevantCategories = useMemo(() => {
+    if (assessmentPersona) {
+      return getCategoriesForPersona(assessmentPersona);
+    }
+    return questionCategories;
+  }, [assessmentPersona]);
+
+  // Get relevant area IDs for filtering areaScores
+  const relevantAreaIds = useMemo(() => {
+    if (assessmentPersona && personaCategoryMap[assessmentPersona]) {
+      return personaCategoryMap[assessmentPersona];
+    }
+    return null; // null means show all
+  }, [assessmentPersona]);
 
   const answers = useMemo(() => {
     const savedAnswers = searchParams.get('answers');
@@ -68,33 +92,47 @@ export default function AssessmentReport() {
     return {};
   }, [searchParams]);
 
-  // Calculate category scores (new system)
+  // Calculate category scores (new system) - only for relevant categories
   const categoryScores = useMemo(() => {
     const scores = {};
-    questionCategories.forEach(cat => {
+    const categoriesToScore = assessmentPersona ? relevantCategories : questionCategories;
+    categoriesToScore.forEach(cat => {
       const score = calculateCategoryScore(answers, cat.id);
       if (score !== null) {
         scores[cat.id] = score;
       }
     });
     return scores;
-  }, [answers]);
+  }, [answers, assessmentPersona, relevantCategories]);
 
-  // Legacy scores for backward compatibility
+  // Legacy scores for backward compatibility - filtered by persona
   const areaScores = useMemo(() => {
     // Try new system first, fall back to legacy
     if (Object.keys(categoryScores).length > 0) {
-      return {
+      const allScores = {
         csc: categoryScores.csc || 0,
         'in-hospital': categoryScores['in-hospital'] || 0,
         delivery: categoryScores.delivery || 0,
         integration: categoryScores.integration || 0,
         analytics: categoryScores.financial || 0,
         consolidation: categoryScores.integration || 0,
+        pharmacy: categoryScores.pharmacy || 0,
+        financial: categoryScores.financial || 0,
       };
+      // Filter by relevant areas if persona is set
+      if (relevantAreaIds) {
+        const filtered = {};
+        relevantAreaIds.forEach(id => {
+          if (allScores[id] !== undefined) {
+            filtered[id] = allScores[id];
+          }
+        });
+        return filtered;
+      }
+      return allScores;
     }
     return calculateAreaScores(answers);
-  }, [answers, categoryScores]);
+  }, [answers, categoryScores, relevantAreaIds]);
 
   const overallScore = useMemo(() => {
     const scores = Object.values(categoryScores);
@@ -104,11 +142,88 @@ export default function AssessmentReport() {
     return calculateOverallScore(answers);
   }, [answers, categoryScores]);
 
+  // Get low-scoring categories for Tecsys Value Hooks
+  const lowScoringCategories = useMemo(() => {
+    return relevantCategories.filter(cat => {
+      const score = categoryScores[cat.id];
+      return score !== null && score !== undefined && score < 3;
+    });
+  }, [relevantCategories, categoryScores]);
+
+  // Get value hooks for low-scoring categories
+  const [expandedHooks, setExpandedHooks] = useState({});
+
+  const toggleHook = (categoryId) => {
+    setExpandedHooks(prev => ({ ...prev, [categoryId]: !prev[categoryId] }));
+  };
+
   const overallMaturity = getMaturityLevel(overallScore);
   const priorityAreas = getPriorityAreas(areaScores);
   const quickWins = getQuickWins(areaScores);
   const estimatedROI = calculateEstimatedROI(areaScores);
   const roadmapPhases = getRecommendedRoadmap(categoryScores);
+
+  // Persona-specific roadmap recommendations
+  const getPersonaRoadmapFocus = (personaId) => {
+    const focusAreas = {
+      'supply-chain': {
+        title: 'Supply Chain Excellence',
+        priorities: [
+          'Warehouse Management System (WMS) with automation',
+          'Transportation Management System (TMS) for fleet optimization',
+          'Point-of-Use (POU) replenishment technologies',
+          'Advanced demand planning and forecasting'
+        ],
+        keyMetrics: ['Inventory turns', 'Labor productivity', 'On-time delivery', 'Stockout reduction']
+      },
+      'clinical': {
+        title: 'Clinical Efficiency & Patient Safety',
+        priorities: [
+          'Automated charge capture for revenue integrity',
+          'Nursing supply efficiency (reduce hunt time)',
+          'RFID tracking for high-value items',
+          'Real-time inventory visibility at point of care'
+        ],
+        keyMetrics: ['Clinician time to patient', 'Charge capture accuracy', 'Supply availability', 'Patient safety events']
+      },
+      'pharmacy': {
+        title: 'Pharmacy Operations & Compliance',
+        priorities: [
+          '340B program optimization for maximum savings',
+          'DSCSA compliance and serialization',
+          'Controlled substance tracking and diversion prevention',
+          'NDC management and substitution logic'
+        ],
+        keyMetrics: ['340B savings', 'DSCSA compliance', 'Diversion incidents', 'Pharmacy labor hours']
+      },
+      'cfo': {
+        title: 'Financial Performance & ROI',
+        priorities: [
+          'Enterprise-wide spend visibility and analytics',
+          'Charge capture accuracy (99%+ goal)',
+          'Inventory investment optimization',
+          'Contract compliance and savings realization'
+        ],
+        keyMetrics: ['Supply chain cost %', 'Working capital', 'Revenue leakage', 'Contract compliance %']
+      },
+      'it': {
+        title: 'Integration & Technical Excellence',
+        priorities: [
+          'API-first integration architecture',
+          'EMR/ERP bi-directional integration',
+          'Single sign-on (SSO) and unified UX',
+          'Real-time data synchronization'
+        ],
+        keyMetrics: ['System uptime', 'Integration failures', 'User adoption', 'Data accuracy']
+      }
+    };
+
+    return focusAreas[personaId] || focusAreas['supply-chain'];
+  };
+
+  const personaFocus = useMemo(() => {
+    return getPersonaRoadmapFocus(assessmentPersona || 'supply-chain');
+  }, [assessmentPersona]);
 
   const handlePrint = () => window.print();
   const handleShare = () => {
@@ -160,7 +275,10 @@ export default function AssessmentReport() {
               <div className="flex items-center gap-2 text-[#00B4D8] text-sm font-medium mb-2">
                 <FileText size={16} /> SUPPLY CHAIN MATURITY ASSESSMENT
               </div>
-              <h1 className="text-3xl font-bold mb-2">Executive Summary Report</h1>
+              <h1 className="text-3xl font-bold mb-2">
+                Executive Summary Report
+                {assessmentPersona && <span className="text-lg font-normal ml-2 opacity-80">({assessmentPersona.charAt(0).toUpperCase() + assessmentPersona.slice(1).replace('-', ' ')} Focus)</span>}
+              </h1>
               <p className="text-white/70">Generated on {reportDate}</p>
             </div>
           </div>
@@ -186,13 +304,13 @@ export default function AssessmentReport() {
           <div className="grid md:grid-cols-2 gap-6">
             <div className="flex items-center justify-center">
               <div className="w-64 h-64">
-                <RadarChartCompact scores={categoryScores} size={250} />
+                <RadarChartCompact scores={categoryScores} size={250} categories={relevantCategories} />
               </div>
             </div>
             <div>
               <h3 className="font-semibold text-gray-700 mb-3">Category Scores</h3>
               <div className="space-y-2">
-                {questionCategories.map(cat => {
+                {relevantCategories.map(cat => {
                   const score = categoryScores[cat.id] || 0;
                   const gap = 5 - score;
                   return (
@@ -221,10 +339,37 @@ export default function AssessmentReport() {
         <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
           className="bg-white rounded-xl border border-slate-200 p-6 mb-8">
           <h2 className="text-xl font-bold text-[#003B5C] mb-4 flex items-center gap-2">
-            <TrendingUp size={20} /> Recommended Roadmap
+            <TrendingUp size={20} /> Recommended Roadmap: {personaFocus.title}
           </h2>
           <RoadmapTimeline categoryScores={categoryScores} />
-          <div className="mt-6 p-4 bg-slate-50 rounded-lg">
+
+          {/* Persona-specific focus areas */}
+          <div className="mt-6 grid md:grid-cols-2 gap-4">
+            <div className="p-4 bg-blue-50 rounded-lg border border-blue-100">
+              <h3 className="font-semibold text-[#003B5C] mb-2 text-sm">Priority Initiatives</h3>
+              <ul className="space-y-1.5">
+                {personaFocus.priorities.map((priority, idx) => (
+                  <li key={idx} className="text-sm text-gray-700 flex items-start gap-2">
+                    <CheckCircle2 size={14} className="text-[#2D9C4A] mt-0.5 flex-shrink-0" />
+                    <span>{priority}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="p-4 bg-green-50 rounded-lg border border-green-100">
+              <h3 className="font-semibold text-[#003B5C] mb-2 text-sm">Key Success Metrics</h3>
+              <ul className="space-y-1.5">
+                {personaFocus.keyMetrics.map((metric, idx) => (
+                  <li key={idx} className="text-sm text-gray-700 flex items-start gap-2">
+                    <BarChart3 size={14} className="text-[#0077B6] mt-0.5 flex-shrink-0" />
+                    <span>{metric}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-4 p-4 bg-slate-50 rounded-lg">
             <p className="text-sm text-gray-600">
               <span className="font-semibold text-[#003B5C]">Recommended starting point: </span>
               {roadmapPhases.find(p => p.recommended)?.name} phase ({roadmapPhases.find(p => p.recommended)?.duration}).
@@ -264,14 +409,87 @@ export default function AssessmentReport() {
           </div>
         </motion.section>
 
+        {/* Tecsys Value Hooks for Low-Scoring Categories */}
+        {lowScoringCategories.length > 0 && (
+          <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
+            className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl border border-amber-200 p-6 mb-8 print-break">
+            <h2 className="text-xl font-bold text-[#003B5C] mb-2 flex items-center gap-2">
+              <AlertTriangle size={20} className="text-amber-600" /> Opportunity Areas
+            </h2>
+            <p className="text-sm text-gray-600 mb-4">
+              Based on your assessment, these areas show the most potential for improvement:
+            </p>
+            <div className="space-y-3">
+              {lowScoringCategories.map(cat => {
+                const score = categoryScores[cat.id];
+                const questionsInCategory = assessmentQuestions.filter(q =>
+                  q.categoryId === cat.id &&
+                  answers[q.id] !== undefined &&
+                  answers[q.id] < 3
+                );
+
+                return (
+                  <div key={cat.id} className="bg-white rounded-lg border border-amber-200">
+                    <button
+                      onClick={() => toggleHook(cat.id)}
+                      className="w-full p-4 flex items-center justify-between text-left hover:bg-amber-50/50 transition-colors"
+                    >
+                      <div className="flex items-center gap-3 flex-1">
+                        <div className="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center">
+                          <span className="text-lg font-bold text-amber-700">{score.toFixed(1)}</span>
+                        </div>
+                        <div>
+                          <h3 className="font-semibold text-gray-800">{cat.name}</h3>
+                          <p className="text-xs text-gray-500">{questionsInCategory.length} improvement opportunities identified</p>
+                        </div>
+                      </div>
+                      {expandedHooks[cat.id] ? (
+                        <ChevronUp className="text-gray-400" size={20} />
+                      ) : (
+                        <ChevronDown className="text-gray-400" size={20} />
+                      )}
+                    </button>
+
+                    <AnimatePresence>
+                      {expandedHooks[cat.id] && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.2 }}
+                          className="overflow-hidden"
+                        >
+                          <div className="px-4 pb-4 space-y-3">
+                            {questionsInCategory.map(q => (
+                              <div key={q.id} className="pl-4 border-l-2 border-amber-300">
+                                <p className="text-sm font-medium text-gray-700 mb-1">{q.question}</p>
+                                <p className="text-xs text-gray-500 mb-2">
+                                  Your answer: {q.options.find(opt => opt.score === answers[q.id])?.label}
+                                </p>
+                                <div className="text-xs text-[#003B5C] font-medium">
+                                  💡 Tecsys can help you reach level 4-5 in this area
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.section>
+        )}
+
         {/* Leading Examples */}
-        <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-          className="bg-white rounded-xl border border-slate-200 p-6 mb-8 print-break">
+        <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}
+          className="bg-white rounded-xl border border-slate-200 p-6 mb-8">
           <h2 className="text-xl font-bold text-[#003B5C] mb-4 flex items-center gap-2">
             <Award size={20} /> What Leading Looks Like
           </h2>
           <div className="space-y-4">
-            {questionCategories.slice(0, 4).map(cat => {
+            {relevantCategories.slice(0, 4).map(cat => {
               const practices = getBestPracticesForCategory(cat.id);
               const topPractice = practices[0];
               if (!topPractice) return null;

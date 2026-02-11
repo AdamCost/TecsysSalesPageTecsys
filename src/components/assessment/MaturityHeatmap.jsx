@@ -1,11 +1,15 @@
+import { useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { Warehouse, Building2, Truck, TrendingUp, BarChart3, Plug } from 'lucide-react';
+import { Warehouse, Building2, Truck, TrendingUp, BarChart3, Plug, Pill, DollarSign } from 'lucide-react';
 import { maturityLevels, getMaturityLevel } from '../../data/assessment';
+import { personaCategoryMap } from '../../data/assessmentQuestions';
 
 const territoryConfig = [
   { id: 'csc', name: 'CSC / Self-Distribution', icon: Warehouse, x: 25, y: 30 },
   { id: 'in-hospital', name: 'In-Hospital Supply Chain', icon: Building2, x: 75, y: 30 },
   { id: 'delivery', name: 'Delivery & Transportation', icon: Truck, x: 50, y: 65 },
+  { id: 'pharmacy', name: 'Pharmacy Operations', icon: Pill, x: 50, y: 30 },
+  { id: 'financial', name: 'Financial Impact', icon: DollarSign, x: 50, y: 50 },
 ];
 
 const crossCuttingConfig = [
@@ -14,8 +18,89 @@ const crossCuttingConfig = [
   { id: 'consolidation', name: 'Consolidation', icon: TrendingUp },
 ];
 
-export default function MaturityHeatmap({ scores, overallScore }) {
+export default function MaturityHeatmap({ scores, overallScore, persona, relevantCategories }) {
   const overallMaturity = getMaturityLevel(overallScore);
+
+  // Filter territories based on persona
+  const filteredTerritories = useMemo(() => {
+    if (persona && personaCategoryMap[persona]) {
+      const relevantAreas = personaCategoryMap[persona];
+      const filtered = territoryConfig.filter(t => relevantAreas.includes(t.id));
+      // Reposition territories dynamically based on count
+      if (filtered.length === 1) {
+        return filtered.map(t => ({ ...t, x: 50, y: 45 }));
+      } else if (filtered.length === 2) {
+        return filtered.map((t, i) => ({ ...t, x: 30 + i * 40, y: 45 }));
+      } else if (filtered.length === 3) {
+        // Triangle layout
+        return filtered.map((t, i) => {
+          if (i === 0) return { ...t, x: 25, y: 35 };
+          if (i === 1) return { ...t, x: 75, y: 35 };
+          return { ...t, x: 50, y: 65 };
+        });
+      }
+      return filtered;
+    }
+    // Default: show only the original 3 territories
+    return territoryConfig.filter(t => ['csc', 'in-hospital', 'delivery'].includes(t.id));
+  }, [persona]);
+
+  // Filter cross-cutting based on persona
+  const filteredCrossCutting = useMemo(() => {
+    if (persona && personaCategoryMap[persona]) {
+      const relevantAreas = personaCategoryMap[persona];
+      return crossCuttingConfig.filter(c => relevantAreas.includes(c.id));
+    }
+    return crossCuttingConfig;
+  }, [persona]);
+
+  // Generate dynamic flow lines based on visible territories
+  const flowLines = useMemo(() => {
+    const lines = [];
+    const territoryMap = Object.fromEntries(
+      filteredTerritories.map(t => [t.id, t])
+    );
+
+    // Node offset to connect at edges (half of 128px node = 64px, as percentage of container)
+    // Container is typically ~600px wide, so 64px ≈ 10%
+    const offsetX = 8;
+    const offsetY = 12;
+
+    // CSC to Hospital connection (horizontal)
+    if (territoryMap['csc'] && territoryMap['in-hospital']) {
+      lines.push({
+        id: 'csc-to-hospital',
+        x1: territoryMap['csc'].x + offsetX,
+        y1: territoryMap['csc'].y,
+        x2: territoryMap['in-hospital'].x - offsetX,
+        y2: territoryMap['in-hospital'].y,
+      });
+    }
+
+    // CSC to Delivery connection (diagonal down-right)
+    if (territoryMap['csc'] && territoryMap['delivery']) {
+      lines.push({
+        id: 'csc-to-delivery',
+        x1: territoryMap['csc'].x + offsetX / 2,
+        y1: territoryMap['csc'].y + offsetY,
+        x2: territoryMap['delivery'].x - offsetX / 2,
+        y2: territoryMap['delivery'].y - offsetY,
+      });
+    }
+
+    // Delivery to Hospital connection (diagonal up-right)
+    if (territoryMap['delivery'] && territoryMap['in-hospital']) {
+      lines.push({
+        id: 'delivery-to-hospital',
+        x1: territoryMap['delivery'].x + offsetX / 2,
+        y1: territoryMap['delivery'].y - offsetY,
+        x2: territoryMap['in-hospital'].x - offsetX / 2,
+        y2: territoryMap['in-hospital'].y + offsetY,
+      });
+    }
+
+    return lines;
+  }, [filteredTerritories]);
 
   return (
     <div className="space-y-8">
@@ -63,7 +148,7 @@ export default function MaturityHeatmap({ scores, overallScore }) {
           </div>
 
           {/* Territory nodes */}
-          {territoryConfig.map((territory) => {
+          {filteredTerritories.map((territory) => {
             const score = scores[territory.id] || 0;
             const maturity = getMaturityLevel(score);
             const Icon = territory.icon;
@@ -92,24 +177,32 @@ export default function MaturityHeatmap({ scores, overallScore }) {
             );
           })}
 
-          {/* Flow lines */}
+          {/* Flow lines - dynamically positioned based on visible territories */}
           <svg className="absolute inset-0 w-full h-full pointer-events-none">
             <defs>
               <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
                 <polygon points="0 0, 10 3.5, 0 7" fill="#94a3b8" />
               </marker>
             </defs>
-            {/* CSC to Hospital */}
-            <line x1="35%" y1="30%" x2="65%" y2="30%" stroke="#94a3b8" strokeWidth="2" strokeDasharray="4" markerEnd="url(#arrowhead)" />
-            {/* CSC to Delivery */}
-            <line x1="30%" y1="40%" x2="45%" y2="58%" stroke="#94a3b8" strokeWidth="2" strokeDasharray="4" markerEnd="url(#arrowhead)" />
-            {/* Delivery to Hospital */}
-            <line x1="55%" y1="58%" x2="70%" y2="40%" stroke="#94a3b8" strokeWidth="2" strokeDasharray="4" markerEnd="url(#arrowhead)" />
+            {flowLines.map(line => (
+              <line
+                key={line.id}
+                x1={`${line.x1}%`}
+                y1={`${line.y1}%`}
+                x2={`${line.x2}%`}
+                y2={`${line.y2}%`}
+                stroke="#94a3b8"
+                strokeWidth="2"
+                strokeDasharray="4"
+                markerEnd="url(#arrowhead)"
+              />
+            ))}
           </svg>
         </div>
       </motion.div>
 
       {/* Cross-cutting capabilities */}
+      {filteredCrossCutting.length > 0 && (
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -117,8 +210,8 @@ export default function MaturityHeatmap({ scores, overallScore }) {
         className="bg-white rounded-xl p-6 shadow-sm border border-slate-200"
       >
         <h3 className="text-lg font-semibold text-[#003B5C] mb-4">Cross-Cutting Capabilities</h3>
-        <div className="grid grid-cols-3 gap-4">
-          {crossCuttingConfig.map((capability) => {
+        <div className={`grid gap-4 ${filteredCrossCutting.length === 1 ? 'grid-cols-1 max-w-xs' : filteredCrossCutting.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}>
+          {filteredCrossCutting.map((capability) => {
             const score = scores[capability.id] || 0;
             const maturity = getMaturityLevel(score);
             const Icon = capability.icon;
@@ -147,6 +240,7 @@ export default function MaturityHeatmap({ scores, overallScore }) {
           })}
         </div>
       </motion.div>
+      )}
 
       {/* Legend */}
       <motion.div

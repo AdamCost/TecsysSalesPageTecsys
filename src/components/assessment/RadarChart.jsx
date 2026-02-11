@@ -35,9 +35,10 @@ function generatePath(scores, categories) {
   return points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ') + ' Z';
 }
 
-export default function RadarChart({ scores, onCategoryClick }) {
+export default function RadarChart({ scores, onCategoryClick, categories: propCategories }) {
   const [hoveredCategory, setHoveredCategory] = useState(null);
-  const categories = questionCategories;
+  // Use provided categories or default to all
+  const categories = propCategories || questionCategories;
 
   // Generate grid lines
   const gridLines = useMemo(() => {
@@ -256,8 +257,9 @@ export default function RadarChart({ scores, onCategoryClick }) {
 }
 
 // Compact version for smaller displays
-export function RadarChartCompact({ scores, size = 200 }) {
-  const categories = questionCategories;
+export function RadarChartCompact({ scores, size = 200, categories: propCategories }) {
+  // Use provided categories or default to all
+  const categories = propCategories || questionCategories;
   const scale = size / CHART_SIZE;
   const center = size / 2;
   const maxRadius = size / 2 - 20;
