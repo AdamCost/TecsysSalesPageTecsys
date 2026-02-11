@@ -18,6 +18,9 @@ import DemandPlanningHub from './components/detail/DemandPlanningHub';
 import AnalyticsHub from './components/detail/AnalyticsHub';
 import IntegrationHub from './components/detail/IntegrationHub';
 import ProfessionalServicesHub from './components/detail/ProfessionalServicesHub';
+import StagingShippingHub from './components/detail/StagingShippingHub';
+import HomecareHub from './components/detail/HomecareHub';
+import AncillaryServicesHub from './components/detail/AncillaryServicesHub';
 import AssessmentTool from './components/assessment/AssessmentTool';
 import AssessmentReport from './components/assessment/AssessmentReport';
 import ChampionLanding from './components/champion/ChampionLanding';
@@ -62,6 +65,9 @@ function AnimatedRoutes() {
           <Route path="/in-hospital/operating-rooms/operations-hub" element={<OROperationsHub />} />
           <Route path="/in-hospital/cath-lab-ir/operations-hub" element={<CathLabOperationsHub />} />
           <Route path="/in-hospital/hospital-pharmacy/operations-hub" element={<HospitalPharmacyHub />} />
+          <Route path="/csc/staging-shipping/operations-hub" element={<StagingShippingHub />} />
+          <Route path="/csc/homecare/operations-hub" element={<HomecareHub />} />
+          <Route path="/csc/ancillary-services/operations-hub" element={<AncillaryServicesHub />} />
           <Route path="/delivery/operations-hub" element={<DeliveryOperationsHub />} />
           <Route path="/demand-planning" element={<DemandPlanningHub />} />
           <Route path="/analytics" element={<AnalyticsHub />} />
