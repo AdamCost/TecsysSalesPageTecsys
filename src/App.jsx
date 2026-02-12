@@ -22,6 +22,7 @@ import StagingShippingHub from './components/detail/StagingShippingHub';
 import HomecareHub from './components/detail/HomecareHub';
 import AncillaryServicesHub from './components/detail/AncillaryServicesHub';
 import AssessmentTool from './components/assessment/AssessmentTool';
+import AssessmentToolV2 from './components/assessment/AssessmentToolV2';
 import AssessmentReport from './components/assessment/AssessmentReport';
 import ChampionLanding from './components/champion/ChampionLanding';
 import JourneyTimeline from './components/champion/JourneyTimeline';
@@ -74,6 +75,7 @@ function AnimatedRoutes() {
           <Route path="/integration" element={<IntegrationHub />} />
           <Route path="/professional-services" element={<ProfessionalServicesHub />} />
           <Route path="/assessment" element={<AssessmentTool />} />
+          <Route path="/assessment/v2" element={<AssessmentToolV2 />} />
           <Route path="/assessment/report" element={<AssessmentReport />} />
           <Route path="/champion" element={<ChampionLanding />} />
           <Route path="/champion/journey" element={<JourneyTimeline />} />
