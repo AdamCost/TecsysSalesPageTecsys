@@ -1,0 +1,3 @@
+# Databricks Apps - Python dependencies
+# Using Python standard library only (http.server, socketserver)
+# No external dependencies required

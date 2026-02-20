@@ -1,0 +1,11 @@
+# Databricks App Configuration
+name: tecsys-sales-hub
+description: Tecsys Sales Hub - Healthcare Supply Chain Assessment Tool
+
+command:
+  - python
+  - app.py
+
+env:
+  - name: PORT
+    value: "8080"

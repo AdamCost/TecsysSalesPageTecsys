@@ -1,0 +1,21 @@
+bundle:
+  name: tecsys-sales-hub
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: ${DATABRICKS_HOST}
+
+  prod:
+    mode: production
+    workspace:
+      host: ${DATABRICKS_HOST}
+
+resources:
+  apps:
+    tecsys_sales_hub:
+      name: tecsys-sales-hub
+      description: "Tecsys Sales Hub - Healthcare Supply Chain Assessment Tool"
+      source_code_path: .
